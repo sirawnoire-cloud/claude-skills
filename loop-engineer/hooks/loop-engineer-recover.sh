@@ -11,7 +11,7 @@ SRC=$(printf '%s' "$INPUT" | jq -r '.source // "unknown"' 2>/dev/null)
 SK="${LOOP_ENGINEER_SKILL_DIR:-$HOME/.claude/skills/loop-engineer}"
 
 # current skill text without frontmatter, capped
-rules_body() { awk '/^---$/{c++; next} c>=2' "$SK/SKILL.md" 2>/dev/null | head -c 24000; }
+rules_body() { awk '/^---$/{c++; next} c>=2' "$SK/SKILL.md" 2>/dev/null | head -c 32000; }
 
 OUT=""
 SYS=""
@@ -57,6 +57,11 @@ $AG"
 
 --- UNRESOLVED verify-diff VIOLATION (the Stop hook blocks finishing until verify-diff.sh check passes) ---
 $VIOL"
+  EX=$("$(dirname "$0")/loop-engineer-ctx.sh" "$CWD" extra consume 2>/dev/null || true)
+  [ -n "$EX" ] && BLOCK="$BLOCK
+
+--- recovery facts (computed by hooks from disk) ---
+$EX"
   [ -n "$VERMSG" ] && BLOCK="$BLOCK
 
 $VERMSG"
@@ -72,7 +77,8 @@ $RB"
 
 }$BLOCK"
   TK=$(jq -r '.task // ""' "$STATE" | head -c 60); IT=$(jq -r '.iteration // "?"' "$STATE"); PH=$(jq -r '.phase // "?"' "$STATE")
-  SYS="${SYS:+$SYS | }loop-engineer: loop resumed from disk (\"$TK\", iteration $IT, phase $PH)"
+  SPS=$("$(dirname "$0")/loop-engineer-ctx.sh" "$CWD" short 2>/dev/null || true)
+  SYS="${SYS:+$SYS | }loop-engineer: loop resumed from disk (\"$TK\", iteration $IT, phase $PH${SPS:+, $SPS})"
 fi
 
 [ -z "$OUT" ] && exit 0

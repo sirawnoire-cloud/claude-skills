@@ -32,23 +32,36 @@ hooks load.
 
 ## Self-update (what the sync hook does)
 
-`claude-skills-sync` runs on SessionStart and on every prompt, at most once per 6 hours:
+`claude-skills-sync` runs on SessionStart and on every prompt, with a 5-minute cooldown between real checks
+(`raw.githubusercontent.com` caches for about 5 minutes anyway, so a push shows up within ~5-10 minutes of
+your next prompt):
 
-1. fetches `manifest.json`;
+1. fetches `manifest.json` with a conditional request (ETag): if it has not changed GitHub answers
+   `304 Not Modified` with no body and the cached copy is used;
 2. for each skill that is a real directory in `~/.claude/skills`, has a `VERSION` file (the opt-in) and is
    behind the manifest, downloads the files marked `auto`, checks their sha256, and replaces them
    atomically (backup in `<skill>/.bak-<oldversion>/`);
 3. shows a one-line message (`claude-skills updated: ui-craft v2.0.0 -> v2.0.1`) and tells the model to
    re-read the skill if it is in use; every update is logged to `~/.claude/.claude-skills-sync/update.log`.
+   When a real check finds everything current it shows `claude-skills: already latest (loop-engineer v0.5.0, ...)
+   - skipped update` to you only (the model's context is untouched). Inside the cooldown, offline, or on any
+   failure it prints nothing.
 
 **Only text is auto-updated** (`*.md`, `VERSION`). Scripts, hooks and data files are never replaced
 automatically (that would be remote code execution from this repo); when they changed, the notice tells you
 to `git pull && ./install.sh`. Never touched: symlinked skills, skills without `VERSION`, anything not in the
-manifest. Never downgrades. Kill switch: `CLAUDE_SKILLS_NO_UPDATE=1`.
+manifest. Never downgrades. Kill switch: `CLAUDE_SKILLS_NO_UPDATE=1`; hide the "already latest" line with `CLAUDE_SKILLS_QUIET=1`;
+cooldown in seconds: `CLAUDE_SKILLS_UPDATE_INTERVAL` (default 300).
 
 Trust model: integrity is checked against a manifest from the same repo, so anyone who can push here can
 change what the skills tell your model to do. Protect the account (2FA), and consider the repo's contents
 as instructions you have reviewed.
+
+## Tests
+
+`bash tests/updater-test.sh` (ETag/cooldown/verification, against a throwaway local server) and
+`bash tests/loop-engineer-test.sh` (hooks, slice context, cutoff recovery, install into a temp `CLAUDE_HOME`).
+Neither touches your real `~/.claude`.
 
 ## Maintaining
 

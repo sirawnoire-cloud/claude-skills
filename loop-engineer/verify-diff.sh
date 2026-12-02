@@ -49,7 +49,7 @@ case "$cmd" in
     echo "snapshot: $n files recorded in $SNAP"
     [ "$n" -ge "$CAP" ] && echo "WARN: file cap ($CAP) reached; later files are not tracked"
     exit 0 ;;
-  clean) rm -f "$SNAP" "$MARK" ".loop-engineer-stopblocks"; echo "snapshot removed"; exit 0 ;;
+  clean) rm -f "$SNAP" "$MARK" ".loop-engineer-stopblocks" ".loop-engineer-journal.tsv" ".loop-engineer-journal.tsv.tmp" ".loop-engineer-cutoff"; echo "snapshot removed"; exit 0 ;;
   check)
     [ -f "$SNAP" ] || { echo "no snapshot ($SNAP); run: verify-diff.sh snapshot" >&2; exit 2; }
     allow=()

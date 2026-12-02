@@ -6,8 +6,11 @@
 # fetch the *text* files marked auto (SKILL.md, references/*.md, templates/*.md, CHANGELOG.md, VERSION),
 # verify sha256 against the manifest, then atomically replace them (backup kept in <skill>/.bak-<oldver>).
 # Code/data files (scripts, hooks, json...) are NEVER auto-updated: the notice tells you to re-run install.sh.
-# Prints one notice block on stdout iff something was updated or code changed. Silent on any failure.
-# Kill switch: CLAUDE_SKILLS_NO_UPDATE=1 (LOOP_ENGINEER_NO_UPDATE=1 also honored).
+# Prints on stdout: a notice block iff something was updated or code changed, and a one-line
+# "[claude-skills latest] name vX, ..." when a real check found installed skills already current.
+# Silent on any failure and silent inside the cooldown (default 5 min — raw.githubusercontent.com caches ~5 min anyway).
+# The manifest is fetched with a conditional request (ETag): unchanged => 304, no body, cached copy is used.
+# Kill switch: CLAUDE_SKILLS_NO_UPDATE=1 (LOOP_ENGINEER_NO_UPDATE=1 also honored). CLAUDE_SKILLS_QUIET=1 hides the "latest" line.
 set -u
 { [ "${CLAUDE_SKILLS_NO_UPDATE:-}" = "1" ] || [ "${LOOP_ENGINEER_NO_UPDATE:-}" = "1" ]; } && exit 0
 for c in curl jq shasum; do command -v "$c" >/dev/null 2>&1 || exit 0; done
@@ -15,10 +18,11 @@ for c in curl jq shasum; do command -v "$c" >/dev/null 2>&1 || exit 0; done
 SKILLS_DIR="${CLAUDE_SKILLS_DIR:-$HOME/.claude/skills}"
 STATE="${CLAUDE_SKILLS_STATE:-$HOME/.claude/.claude-skills-sync}"
 RAW="${CLAUDE_SKILLS_REPO_RAW:-https://raw.githubusercontent.com/sirawnoire-cloud/claude-skills/main}"
-INTERVAL_MIN=$(( ${CLAUDE_SKILLS_UPDATE_INTERVAL:-21600} / 60 ))
+INTERVAL_MIN=$(( ${CLAUDE_SKILLS_UPDATE_INTERVAL:-300} / 60 )); [ "$INTERVAL_MIN" -ge 1 ] || INTERVAL_MIN=1
 MAXFILES=300; MAXBYTES=1048576
 mkdir -p "$STATE" 2>/dev/null || exit 0
 STAMP="$STATE/last-check"; LOG="$STATE/update.log"; FAILS="$STATE/fails"
+ETAG="$STATE/manifest.etag"; CACHE="$STATE/manifest.cache"
 
 # single instance (hooks can run in parallel); drop a lock older than 3 minutes
 LOCK="$STATE/lock"
@@ -34,10 +38,22 @@ fetch() { curl -fsS --connect-timeout 2 --max-time 6 "$1" 2>/dev/null; }
 semver='^[0-9]+\.[0-9]+\.[0-9]+$'
 log() { printf '%s %s\n' "$(date '+%Y-%m-%dT%H:%M:%S%z')" "$*" >> "$LOG" 2>/dev/null || true; }
 
-MAN=$(fetch "$RAW/manifest.json") || exit 0
-printf '%s' "$MAN" | jq -e '.schema == 1 and (.skills | type == "object")' >/dev/null 2>&1 || exit 0
+valid_manifest() { jq -e '.schema == 1 and (.skills | type == "object")' >/dev/null 2>&1; }
+# conditional GET: 200 = new manifest (validated, then cached with its ETag); 304 = unchanged, use the cached copy
+[ -f "$CACHE" ] && [ -s "$ETAG" ] || rm -f "$ETAG" "$CACHE"
+CODE=$(curl -sS --connect-timeout 2 --max-time 6 -o "$TMP/man.body" -w '%{http_code}' \
+  --etag-compare "$ETAG" --etag-save "$TMP/etag.new" "$RAW/manifest.json" 2>/dev/null) || exit 0
+case "$CODE" in
+  200) MAN=$(cat "$TMP/man.body")
+       printf '%s' "$MAN" | valid_manifest || exit 0
+       printf '%s' "$MAN" > "$CACHE.new" && mv "$CACHE.new" "$CACHE"
+       if [ -s "$TMP/etag.new" ]; then cp "$TMP/etag.new" "$ETAG.new" && mv "$ETAG.new" "$ETAG"; else rm -f "$ETAG"; fi ;;
+  304) MAN=$(cat "$CACHE" 2>/dev/null) || exit 0
+       printf '%s' "$MAN" | valid_manifest || { rm -f "$ETAG" "$CACHE"; exit 0; } ;;
+  *) exit 0 ;;
+esac
 
-NOTICE=""; MISMATCH=0
+NOTICE=""; MISMATCH=0; LATEST=""
 for name in $(printf '%s' "$MAN" | jq -r '.skills | keys[]' 2>/dev/null); do
   printf '%s' "$name" | grep -Eq '^[a-z0-9][a-z0-9-]*$' || continue
   dir="$SKILLS_DIR/$name"
@@ -46,7 +62,7 @@ for name in $(printf '%s' "$MAN" | jq -r '.skills | keys[]' 2>/dev/null); do
   LOCAL=$(cat "$dir/VERSION" 2>/dev/null | tr -d '[:space:]'); printf '%s' "$LOCAL" | grep -Eq "$semver" || LOCAL=0.0.0
   REMOTE=$(printf '%s' "$MAN" | jq -r --arg n "$name" '.skills[$n].version // ""')
   printf '%s' "$REMOTE" | grep -Eq "$semver" || continue
-  [ "$REMOTE" = "$LOCAL" ] && continue
+  [ "$REMOTE" = "$LOCAL" ] && { LATEST="$LATEST, $name v$LOCAL"; continue; }
   [ "$(printf '%s\n%s\n' "$LOCAL" "$REMOTE" | sort -V | head -n1)" = "$LOCAL" ] || continue   # never downgrade
 
   # code/data files that differ from the manifest -> only reported
@@ -101,4 +117,5 @@ if [ "$MISMATCH" = 1 ]; then      # likely CDN lag between manifest and files: a
 else rm -f "$FAILS"; fi
 
 [ -n "$NOTICE" ] && printf '%s\n' "${NOTICE#?}"
+[ -n "$LATEST" ] && [ "${CLAUDE_SKILLS_QUIET:-}" != "1" ] && printf '[claude-skills latest] %s\n' "${LATEST#, }"
 exit 0

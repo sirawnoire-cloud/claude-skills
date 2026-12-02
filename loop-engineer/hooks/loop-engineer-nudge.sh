@@ -10,7 +10,7 @@ CWD=$(printf '%s' "$INPUT" | jq -r '.cwd // empty' 2>/dev/null)
 CWD=${CWD:-${CLAUDE_PROJECT_DIR:-$PWD}}
 SK="${LOOP_ENGINEER_SKILL_DIR:-$HOME/.claude/skills/loop-engineer}"
 
-rules_body() { awk '/^---$/{c++; next} c>=2' "$SK/SKILL.md" 2>/dev/null | head -c 24000; }
+rules_body() { awk '/^---$/{c++; next} c>=2' "$SK/SKILL.md" 2>/dev/null | head -c 32000; }
 
 OUT=""
 SYS=""
@@ -36,13 +36,22 @@ $RB"
     fi
   fi
 
+  # a cutoff marker (usage limit / API error ended the previous turn) is reported once, never throttled
+  if [ -f "$CWD/.loop-engineer-cutoff" ]; then
+    EX=$("$(dirname "$0")/loop-engineer-ctx.sh" "$CWD" extra consume 2>/dev/null || true)
+    [ -n "$EX" ] && OUT="${OUT:+$OUT
+
+}$EX"
+  fi
+
   STAMP="$TMP/loop-engineer-nudge-$KEY"
   if [ ! -f "$STAMP" ] || [ -z "$(find "$STAMP" -mmin -10 2>/dev/null)" ]; then
     touch "$STAMP" 2>/dev/null || true
     IT=$(jq -r '.iteration // "?"' "$STATE" 2>/dev/null)
     PH=$(jq -r '.phase // "?"' "$STATE" 2>/dev/null)
     ST=$(jq -r '.step // ""' "$STATE" 2>/dev/null)
-    MSG="[loop-engineer active] iteration $IT, phase $PH${ST:+, step: $ST}. If you do not clearly remember what is already done, read $CWD/.loop-engineer-state.json and $CWD/.loop-engineer-memory.md before acting, and continue the loop instead of starting over."
+    SPS=$("$(dirname "$0")/loop-engineer-ctx.sh" "$CWD" short 2>/dev/null || true)
+    MSG="[loop-engineer active] iteration $IT, phase $PH${ST:+, step: $ST}${SPS:+, $SPS}. If you do not clearly remember what is already done, read $CWD/.loop-engineer-state.json and $CWD/.loop-engineer-memory.md before acting, and continue the loop instead of starting over."
     if [ "$STALE" = 1 ]; then
       MSG="$MSG [loop-engineer rules changed] this loop was created under skill v$LOOPV but v$CUR is installed. Use the current rules (full text injected once per version; otherwise re-read $SK/SKILL.md), rewrite the Rules digest block in $CWD/.loop-engineer-memory.md to match, set skill_version to \"$CUR\" in $CWD/.loop-engineer-state.json, then continue the loop where it was (no restart, keep the iteration count)."
     fi

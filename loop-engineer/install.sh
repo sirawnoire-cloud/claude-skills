@@ -10,7 +10,7 @@ mkdir -p "$SK" "$HK"
 
 for f in SKILL.md VERSION CHANGELOG.md; do cp "$SRC/$f" "$SK/$f"; done
 cp "$SRC/verify-diff.sh" "$SK/verify-diff.sh"; chmod +x "$SK/verify-diff.sh"
-for f in recover precompact nudge agent-pre agent-post agent-stop stop; do
+for f in recover precompact nudge agent-pre agent-post agent-stop stop ctx journal cutoff; do
   cp "$SRC/hooks/loop-engineer-$f.sh" "$HK/loop-engineer-$f.sh"; chmod +x "$HK/loop-engineer-$f.sh"
 done
 
@@ -27,7 +27,8 @@ jq --arg h "$HK" '
   | .hooks.SessionStart     = (drop("SessionStart")     + [entry("startup|resume|clear|compact|fork"; "\"\($h)/loop-engineer-recover.sh\""; 20)])
   | .hooks.PreCompact       = (drop("PreCompact")       + [entry(null; "\"\($h)/loop-engineer-precompact.sh\""; 10)])
   | .hooks.PreToolUse       = (drop("PreToolUse")       + [entry("Agent"; "\"\($h)/loop-engineer-agent-pre.sh\""; 10)])
-  | .hooks.PostToolUse      = (drop("PostToolUse")      + [entry("Agent"; "\"\($h)/loop-engineer-agent-post.sh\""; 60)])
+  | .hooks.PostToolUse      = (drop("PostToolUse")      + [entry("Agent"; "\"\($h)/loop-engineer-agent-post.sh\""; 60), entry("Write|Edit|MultiEdit|NotebookEdit"; "\"\($h)/loop-engineer-journal.sh\""; 10)])
+  | .hooks.StopFailure      = (drop("StopFailure")      + [entry(null; "\"\($h)/loop-engineer-cutoff.sh\""; 10)])
   | .hooks.SubagentStop     = (drop("SubagentStop")     + [entry(null; "\"\($h)/loop-engineer-agent-stop.sh\""; 10)])
   | .hooks.Stop             = (drop("Stop")             + [entry(null; "\"\($h)/loop-engineer-stop.sh\""; 30)])
   | .hooks.UserPromptSubmit = (drop("UserPromptSubmit") + [entry(null; "\"\($h)/loop-engineer-nudge.sh\""; 25)])

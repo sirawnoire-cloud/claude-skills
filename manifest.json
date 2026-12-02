@@ -66,23 +66,23 @@
       ]
     },
     "loop-engineer": {
-      "version": "0.4.1",
+      "version": "0.5.0",
       "files": [
         {
           "path": "CHANGELOG.md",
-          "sha256": "51a74efc7e950f3060b4a014e50f94247425fbc50147a24f8e118f530fe4c9ae",
+          "sha256": "a747d5c1fcb7a96f487d7dc8543f7b6434110187c8f04cb503338ac087ea3ce3",
           "auto": true,
-          "size": 4920
+          "size": 7205
         },
         {
           "path": "SKILL.md",
-          "sha256": "a274da9737e64f8b695ee48f9f6065232e97f3e875007938b6e01ad735982d3e",
+          "sha256": "f37560d3a1b00698157dfaf68d26acb18bcec7d857f4e123e151497149049877",
           "auto": true,
-          "size": 21484
+          "size": 28633
         },
         {
           "path": "VERSION",
-          "sha256": "f62184cee8787f2f6941c82041a5725d4edc9aa293ebe5dbf664406e82ec1fe1",
+          "sha256": "a0ad50640139a524f86591157145bf1d4674ea9c065bfea21558f0f7b04430c8",
           "auto": true,
           "size": 6
         },
@@ -105,22 +105,40 @@
           "size": 909
         },
         {
-          "path": "hooks/loop-engineer-nudge.sh",
-          "sha256": "5da3cfefa864fae20a1be0cb21ad53eab0edbfec25a06f087aa15653af31c1be",
+          "path": "hooks/loop-engineer-ctx.sh",
+          "sha256": "b708f256ef783477ba273fc0a0c74daba4a729899c797ef3fc151480b4392ee7",
           "auto": false,
-          "size": 2807
+          "size": 2714
+        },
+        {
+          "path": "hooks/loop-engineer-cutoff.sh",
+          "sha256": "7b5938d5380c2de6a52fe1677a36d5c78baac051d46af9d390566021169232b2",
+          "auto": false,
+          "size": 1085
+        },
+        {
+          "path": "hooks/loop-engineer-journal.sh",
+          "sha256": "d51b290b10b908c6f47eedb0903bc897e516c12ab8d8ed0a2fa9eb03605f4255",
+          "auto": false,
+          "size": 1315
+        },
+        {
+          "path": "hooks/loop-engineer-nudge.sh",
+          "sha256": "e2b794fc333636a3f0e32e13016c636069dd61783207a43d0921861ff3af6025",
+          "auto": false,
+          "size": 3195
         },
         {
           "path": "hooks/loop-engineer-precompact.sh",
-          "sha256": "9ba092643203b5cfadac346d550da4d4f849d022577488d4f543e8efd3209725",
+          "sha256": "211ff199bd0f4d7e7785db1b6c3766c4d8ed6f510acbad59be7eec0387d0fbf3",
           "auto": false,
-          "size": 1017
+          "size": 1161
         },
         {
           "path": "hooks/loop-engineer-recover.sh",
-          "sha256": "cc9f91272ddb6bcab733143dd05a401e9e2ea5f90faebb3464a446512dc18d07",
+          "sha256": "2cc745e31aeeb77e3e0e3d37f80d090904512899893a0226a06c3b2bc582d8d9",
           "auto": false,
-          "size": 4081
+          "size": 4355
         },
         {
           "path": "hooks/loop-engineer-stop.sh",
@@ -130,15 +148,15 @@
         },
         {
           "path": "install.sh",
-          "sha256": "1755797badedae4f5b66ead8a8337d9284582e68bcb5416f8706fc00792ee231",
+          "sha256": "a8a938f73acd6cf8bdf1945302bc60042e5772f1c3d684fe2b3d164ae3794271",
           "auto": false,
-          "size": 2346
+          "size": 2565
         },
         {
           "path": "verify-diff.sh",
-          "sha256": "0193f870360ff7adcff8c75e55374bd0d4b3e2f204bcbe90e6640ac5add2f1d8",
+          "sha256": "e3c57ae8a7997264e781be1dd7343593277b612d0ab1db9647b3a7bb31713104",
           "auto": false,
-          "size": 3990
+          "size": 4076
         }
       ]
     },

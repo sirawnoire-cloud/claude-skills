@@ -60,7 +60,7 @@ else
 fi
 
 if [ "$DO_LOOP" = 1 ]; then
-  say "install loop-engineer (skill + its 7 hooks) via loop-engineer/install.sh"
+  say "install loop-engineer (skill + its 9 hooks + helper) via loop-engineer/install.sh"
   [ "$DRY" = 1 ] || "$SRC/loop-engineer/install.sh"
 fi
 [ "$DRY" = 1 ] && echo "(dry run: nothing was changed)" || echo "done. Open a new session so new hooks load."

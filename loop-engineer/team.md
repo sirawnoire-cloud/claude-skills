@@ -1,6 +1,6 @@
 # Team mode: this session orchestrates, other models do the bulk work
 
-Read this when team mode is on (state `team: true`). It is re-injected after compaction and on resume.
+Read this when team mode is on (state `team: true`, set automatically for a plan of 3+ slices or on request). It is re-injected after compaction and on resume.
 
 ## The team
 
@@ -17,9 +17,21 @@ If an agent type is "not found", the agents are not installed: tell the user to 
 
 ## Turning it on
 
-Opt-in per run, because every agent spends plan usage on top of yours. On when the user asks (e.g. `/loop-engineer team <task>`, "use the dev team", "let Sonnet write it"). Then set `"team": true` in `.loop-engineer-state.json`, add the digest line to memory, and state the team in one line, e.g. "Team: me (Opus) orchestrating, coder=Sonnet, researcher=Haiku, judge=Opus on demand."
+Decided right after the slice plan is written, and again at a **slice boundary** (between two slices) for a loop whose state has no `team` key yet: a loop that started before team mode existed, was resumed, or was migrated from plain chat. Never mid-slice: the slice in flight finishes the way it started. An explicit `"team": false` is the user's decision and is never overridden. Team mode is ON when either holds:
 
-If the session model is not the strongest one, say so once and carry on.
+1. **The user asked for it**: `/loop-engineer team <task>`, "use the dev team", "let Sonnet write it".
+2. **Automatically**: **3 or more slices are still to do** (done slices do not count), and all of these are true:
+   - the agent files are installed: `test -f ~/.claude/agents/loop-engineer-coder.md` (if not, stay solo and say once: "team agents are not installed; re-run install.sh");
+   - plan usage is not tight: skip auto-on when `~/.claude/usage-cache.json` is fresh (under 30 minutes old) and `five_hour.used` is 85 or more (no file = fine);
+   - the user has not opted out: "solo", "no team", "without agents", "ทำเอง", "ไม่ต้องใช้ทีม" anywhere in the request or later.
+
+A single-deliverable task, or 1-2 slices still to do, stays solo (the user can still ask for the team explicitly).
+
+When it turns on: set `"team": true` in the state file, add the digest line to memory, and announce it in one line with the plan, e.g. "Team mode ON (automatic, 5 slices): me (Opus) orchestrating, coder=Sonnet, researcher=Haiku, judge=Opus on demand. Say 'solo' to switch it off." If the session model is not the strongest one, add that once and carry on.
+
+When the user says "solo" (or equivalent) at any time: set `"team": false`, note it in `Decisions`, finish the loop yourself. The hooks then stop enforcing the roles.
+
+Turning it on does not mean every slice goes to an agent: each slice is still triaged ("When delegating pays"). A trivial or design-heavy slice is done by you.
 
 ## When delegating pays, and when it does not
 

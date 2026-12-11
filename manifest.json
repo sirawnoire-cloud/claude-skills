@@ -70,15 +70,15 @@
       "files": [
         {
           "path": "CHANGELOG.md",
-          "sha256": "0d0dc9b16f8e05124acdca1c37e14773bd700423c6a829463c68755ac3965b74",
+          "sha256": "123bee60839c64184de480a262ac9330e2b5921dfc1be0cff9908397e02b6f8f",
           "auto": true,
-          "size": 8699
+          "size": 8869
         },
         {
           "path": "SKILL.md",
-          "sha256": "2db01974d52cacebb99cb716315c2dfc4f7ddbad0d4a0670f828399707a19d83",
+          "sha256": "ba22cd0fa648a337fd91e6cbfd0def54fecc332e08e60c53f075586835c14ede",
           "auto": true,
-          "size": 29993
+          "size": 30505
         },
         {
           "path": "VERSION",
@@ -172,9 +172,9 @@
         },
         {
           "path": "team.md",
-          "sha256": "e18fae82734eac2be29ff523b618090c8015a696999da2d0f3a5ded9afa0d7b6",
+          "sha256": "278de847ce3bce84ee643fef190860d4cd4455de2f257cfe449d611f1e6affe2",
           "auto": true,
-          "size": 4833
+          "size": 6368
         },
         {
           "path": "verify-diff.sh",

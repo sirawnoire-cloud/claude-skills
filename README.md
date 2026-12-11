@@ -65,7 +65,8 @@ Neither touches your real `~/.claude`.
 
 ## loop-engineer team mode
 
-`/loop-engineer team <task>` (or "use the dev team"): the session you are talking to (e.g. Opus, high effort) plans and
+Turns on automatically when `/loop-engineer` plans a big task into 3 or more slices (and the agents are installed and plan
+usage is under 85%); say "solo" to switch it off, or ask for it explicitly with `/loop-engineer team <task>`. The session you are talking to (e.g. Opus, high effort) plans and
 orchestrates; `install.sh` adds three agent definitions to `~/.claude/agents/`: `loop-engineer-coder` (Sonnet, effort
 high, edits only the files it is allowed), `loop-engineer-researcher` (Haiku, read-only), `loop-engineer-judge` (Opus,
 read-only review). Models and effort are set in those files; edit them to change a role. Hooks keep each role on its own

@@ -125,4 +125,103 @@ chk "install: cutoff hook registered once"    '[ "$(jq "[.hooks.StopFailure[].ho
 chk "install: all 10 hook scripts present+exec" '[ "$(ls "$CH"/hooks/loop-engineer-*.sh | wc -l | tr -d " ")" = 10 ] && [ -x "$CH/hooks/loop-engineer-ctx.sh" ]'
 chk "install: skill files copied"             '[ "$(cat "$CH/skills/loop-engineer/VERSION")" = "$VER" ]'
 
+# ======== 0.6.0: team mode, usage guard, agents ========
+T="$W/team"; mkdir -p "$T"
+echo '{"task":"t","iteration":1}' > "$T/.loop-engineer-state.json"; echo x > "$T/.loop-engineer-snapshot.tsv"
+export LOOP_ENGINEER_MAX_AGENTS=100 LOOP_ENGINEER_USAGE_FILE="$W/no-usage.json"
+ap() { jq -nc --arg cwd "$T" --arg ty "$1" --arg pr "$2" --arg model "${3:-}" \
+  '{tool_name:"Agent",cwd:$cwd,tool_use_id:"tu1",tool_input:({subagent_type:$ty,prompt:$pr,description:"d"} + (if $model != "" then {model:$model} else {} end))}' \
+  | "$HK/loop-engineer-agent-pre.sh"; }
+denied() { printf '%s' "$1" | jq -e '.hookSpecificOutput.permissionDecision=="deny"' >/dev/null 2>&1; }
+reason() { printf '%s' "$1" | jq -r '.hookSpecificOutput.permissionDecisionReason // ""'; }
+EXEC=$'LOOP-ROLE: executor\nALLOWED-FILES: src/*\nGUARDRAILS: no-delete-tests, no-hardcode, no-mock-target, no-narrow-criteria\nGOAL: x'
+RES=$'LOOP-ROLE: research\nGOAL: find x'
+JUD=$'LOOP-ROLE: judge\nCRITERIA: c\nARTIFACTS: a.txt'
+
+o=$(ap general-purpose "$EXEC"); chk "non-team: executor on any agent type allowed" '[ -z "$o" ]'
+o=$(ap Explore "$RES");          chk "non-team: research on Explore allowed"       '[ -z "$o" ]'
+o=$(ap general-purpose "$RES");  chk "non-team: research on a non-read-only type denied" 'denied "$o"'
+o=$(ap loop-engineer-researcher "$RES"); chk "researcher agent counts as read-only" '[ -z "$o" ]'
+o=$(ap loop-engineer-judge "$JUD");      chk "judge agent counts as read-only"      '[ -z "$o" ]'
+
+jq '.team=true' "$T/.loop-engineer-state.json" > "$T/s" && mv "$T/s" "$T/.loop-engineer-state.json"
+o=$(ap general-purpose "$EXEC"); chk "team: executor must use the coder agent" 'denied "$o" && reason "$o" | grep -q "loop-engineer-coder"'
+o=$(ap loop-engineer-coder "$EXEC"); chk "team: executor on loop-engineer-coder allowed" '[ -z "$o" ]'
+o=$(ap Explore "$RES");          chk "team: research on Explore denied (wants researcher)" 'denied "$o" && reason "$o" | grep -q "loop-engineer-researcher"'
+o=$(ap loop-engineer-researcher "$RES"); chk "team: researcher allowed" '[ -z "$o" ]'
+o=$(ap loop-engineer-researcher "$RES" haiku); chk "team: researcher with haiku allowed" '[ -z "$o" ]'
+o=$(ap loop-engineer-researcher "$RES" opus);  chk "team: research asking for opus denied" 'denied "$o" && reason "$o" | grep -q "cheap role"'
+o=$(ap loop-engineer-researcher "$RES" Fable); chk "team: research asking for fable denied (case-insensitive)" 'denied "$o"'
+o=$(LOOP_ENGINEER_TEAM_ALLOW_EXPENSIVE=1 ap loop-engineer-researcher "$RES" opus); chk "team: expensive research allowed with the override" '[ -z "$o" ]'
+o=$(ap loop-engineer-coder "$EXEC" opus); chk "team: coder may be given a stronger model for a hard slice" '[ -z "$o" ]'
+o=$(ap loop-engineer-judge "$JUD");  chk "team: judge allowed" '[ -z "$o" ]'
+o=$(ap Explore "$JUD");              chk "team: judge on Explore denied" 'denied "$o"'
+o=$(ap loop-engineer-coder "$JUD");  chk "team: judge on the coder denied" 'denied "$o"'
+o=$(ap loop-engineer-coder $'LOOP-ROLE: executor\nGOAL: x'); chk "team: headers still required (ALLOWED-FILES missing)" 'denied "$o" && reason "$o" | grep -q "ALLOWED-FILES"'
+o=$(ap loop-engineer-coder "no header at all");            chk "team: LOOP-ROLE still required" 'denied "$o"'
+chk "ledger records the agent type" 'grep -q "\"subagent_type\":\"loop-engineer-coder\"" "$T/.loop-engineer-agents.jsonl"'
+o=$(jq -nc --arg cwd "$T" --arg pr "$EXEC" '{tool_name:"Agent",cwd:$cwd,agent_id:"a1",tool_input:{subagent_type:"loop-engineer-coder",prompt:$pr,description:"d"}}' | "$HK/loop-engineer-agent-pre.sh")
+chk "nested spawn from inside an agent denied" 'denied "$o" && reason "$o" | grep -q "nested"'
+o=$(LOOP_ENGINEER_TEAM_CODER=my-coder ap my-coder "$EXEC"); chk "team: coder type is overridable via env" '[ -z "$o" ]'
+
+# usage guard
+NOWE=$(date +%s)
+usage() { printf '{"v":1,"updated_at":%s,"five_hour":{"used":%s,"resets_at":%s},"seven_day":{"used":%s,"resets_at":%s}}' "$1" "$2" "$3" "$4" "$5" > "$W/usage.json"; export LOOP_ENGINEER_USAGE_FILE="$W/usage.json"; }
+usage "$NOWE" 96 $((NOWE+3600)) 40 $((NOWE+400000)); o=$(ap loop-engineer-coder "$EXEC")
+chk "usage: 5h at 96% -> spawn denied with reset clock" 'denied "$o" && reason "$o" | grep -q "96% of the 5-hour" && reason "$o" | grep -q -E "[0-9]{2}:[0-9]{2}"'
+usage "$NOWE" 80 $((NOWE+3600)) 40 $((NOWE+400000)); o=$(ap loop-engineer-coder "$EXEC"); chk "usage: 80% -> allowed" '[ -z "$o" ]'
+usage "$NOWE" 94.9 $((NOWE+3600)) 40 $((NOWE+400000)); o=$(ap loop-engineer-coder "$EXEC"); chk "usage: 94.9% (just under) -> allowed" '[ -z "$o" ]'
+usage "$NOWE" 95 $((NOWE+3600)) 40 $((NOWE+400000)); o=$(ap loop-engineer-coder "$EXEC"); chk "usage: exactly 95% -> denied" 'denied "$o"'
+usage $((NOWE-3600)) 99 $((NOWE+3600)) 40 $((NOWE+400000)); o=$(ap loop-engineer-coder "$EXEC"); chk "usage: stale data (1h old) ignored" '[ -z "$o" ]'
+usage "$NOWE" 99 $((NOWE-60)) 40 $((NOWE+400000)); o=$(ap loop-engineer-coder "$EXEC"); chk "usage: window already reset -> ignored" '[ -z "$o" ]'
+usage "$NOWE" 10 $((NOWE+3600)) 99 $((NOWE+400000)); o=$(ap loop-engineer-coder "$EXEC"); chk "usage: weekly at 99% -> denied (weekly message)" 'denied "$o" && reason "$o" | grep -q "weekly"'
+usage "$NOWE" 99 $((NOWE+3600)) 99 $((NOWE+400000)); o=$(LOOP_ENGINEER_USAGE_STOP=0 ap loop-engineer-coder "$EXEC"); chk "usage: STOP=0 disables the guard" '[ -z "$o" ]'
+usage "$NOWE" 96 $((NOWE+3600)) 10 $((NOWE+400000)); o=$(LOOP_ENGINEER_USAGE_STOP=99 ap loop-engineer-coder "$EXEC"); chk "usage: custom threshold respected" '[ -z "$o" ]'
+usage "$NOWE" 99 $((NOWE+3600)) 10 $((NOWE+400000)); o=$(ap loop-engineer-researcher "$RES"); chk "usage: guard also stops research agents" 'denied "$o"'
+echo 'garbage' > "$W/usage.json"; o=$(ap loop-engineer-coder "$EXEC"); chk "usage: unreadable file -> allowed (fail open)" '[ -z "$o" ]'
+printf '{"updated_at":%s,"five_hour":{"used":99}}' "$NOWE" > "$W/usage.json"; o=$(ap loop-engineer-coder "$EXEC"); chk "usage: no reset time, over threshold -> denied" 'denied "$o"'
+printf '{"updated_at":%s,"seven_day":{"used":20}}' "$NOWE" > "$W/usage.json"; o=$(ap loop-engineer-coder "$EXEC"); chk "usage: only one window present -> fine" '[ -z "$o" ]'
+export LOOP_ENGINEER_USAGE_FILE="$W/no-usage.json"
+o=$(LOOP_ENGINEER_ENFORCE=0 ap general-purpose "no header"); chk "kill switch still bypasses everything" '[ -z "$o" ]'
+
+# team rules survive compaction/resume
+cp "$LE/team.md" "$W/skill/team.md"
+echo "{\"task\":\"t\",\"iteration\":1,\"team\":true,\"skill_version\":\"$VER\"}" > "$T/.loop-engineer-state.json"
+j=$(echo '{"cwd":"'"$T"'","source":"compact"}' | "$HK/loop-engineer-recover.sh")
+chk "recover: injects team rules when team is on" 'printf "%s" "$j" | jq -r .hookSpecificOutput.additionalContext | grep -q "TEAM MODE is ON" && printf "%s" "$j" | jq -r .hookSpecificOutput.additionalContext | grep -q "Orchestrator"'
+chk "recover: user-visible line mentions team mode" 'printf "%s" "$j" | jq -r .systemMessage | grep -q "team mode"'
+rm -f "$TMPDIR"/loop-engineer-nudge-*
+j=$(echo '{"cwd":"'"$T"'","hook_event_name":"UserPromptSubmit"}' | "$HK/loop-engineer-nudge.sh")
+chk "nudge: mentions team mode" 'printf "%s" "$j" | jq -r .hookSpecificOutput.additionalContext | grep -q "TEAM MODE is on"'
+pc=$(echo '{"cwd":"'"$T"'"}' | "$HK/loop-engineer-precompact.sh"); chk "precompact: mentions team mode" 'printf "%s" "$pc" | grep -q "TEAM MODE on"'
+echo "{\"task\":\"t\",\"iteration\":1,\"skill_version\":\"$VER\"}" > "$T/.loop-engineer-state.json"
+j=$(echo '{"cwd":"'"$T"'","source":"compact"}' | "$HK/loop-engineer-recover.sh")
+chk "recover: no team text when team is off" '! printf "%s" "$j" | jq -r .hookSpecificOutput.additionalContext | grep -q "TEAM MODE is ON"'
+
+# agent definitions
+for a in coder researcher judge; do
+  f="$LE/agents/loop-engineer-$a.md"
+  chk "agent $a: frontmatter name matches file" 'head -1 "$f" | grep -q "^---$" && grep -q "^name: loop-engineer-'"$a"'$" "$f"'
+  chk "agent $a: has description + a model alias" 'grep -q "^description: .\{40,\}" "$f" && grep -q -E "^model: (sonnet|haiku|opus)$" "$f"'
+  chk "agent $a: never used proactively (stated in description)" 'grep "^description:" "$f" | grep -q -i "never use proactively"'
+done
+chk "coder: sonnet, effort high, cannot spawn agents"  'grep -q "^model: sonnet$" "$LE/agents/loop-engineer-coder.md" && grep -q "^effort: high$" "$LE/agents/loop-engineer-coder.md" && grep -q "^disallowedTools: Agent$" "$LE/agents/loop-engineer-coder.md"'
+chk "researcher: haiku, read-only tools only"          'grep -q "^model: haiku$" "$LE/agents/loop-engineer-researcher.md" && grep "^tools:" "$LE/agents/loop-engineer-researcher.md" | grep -v -q -E "Edit|Write|Bash|NotebookEdit|Agent"'
+chk "judge: opus high, read-only tools only"           'grep -q "^model: opus$" "$LE/agents/loop-engineer-judge.md" && grep -q "^effort: high$" "$LE/agents/loop-engineer-judge.md" && grep "^tools:" "$LE/agents/loop-engineer-judge.md" | grep -v -q -E "Edit|Write|Bash|NotebookEdit|Agent"'
+chk "SKILL.md points to team.md + digest line"         'grep -q "read \`~/.claude/skills/loop-engineer/team.md\`" "$LE/SKILL.md" 2>/dev/null || grep -q "skills/loop-engineer/team.md" "$LE/SKILL.md"; grep -q "^- team mode (only if the user asked)" "$LE/SKILL.md"'
+chk "team.md covers: roles, never-delegate, brief, usage guard" 'grep -q "## The team" "$LE/team.md" && grep -q "never delegate" "$LE/team.md" && grep -q "## Briefing" "$LE/team.md" && grep -q "## Usage guard" "$LE/team.md"'
+chk "manifest: agents install-only, team.md auto"      'jq -e "[.skills[\"loop-engineer\"].files[] | select(.path|startswith(\"agents/\")) | .auto] | (length==3 and all(.==false))" "$HERE/manifest.json" >/dev/null && jq -e ".skills[\"loop-engineer\"].files[] | select(.path==\"team.md\") | .auto" "$HERE/manifest.json" >/dev/null'
+
+# install: agents land in ~/.claude/agents (and skill dir), differing copy is backed up, foreign agents untouched
+CH2="$W/claude2"; mkdir -p "$CH2/agents"; echo "mine" > "$CH2/agents/my-own-agent.md"
+echo "old edited coder" > "$CH2/agents/loop-engineer-coder.md"
+CLAUDE_HOME="$CH2" "$LE/install.sh" >/dev/null
+chk "install: 3 agents installed"                'for a in coder researcher judge; do cmp -s "$LE/agents/loop-engineer-$a.md" "$CH2/agents/loop-engineer-$a.md" || exit 1; done'
+chk "install: agent copies also in skill dir"    '[ "$(ls "$CH2/skills/loop-engineer/agents" | wc -l | tr -d " ")" = 3 ]'
+chk "install: team.md installed"                 'cmp -s "$LE/team.md" "$CH2/skills/loop-engineer/team.md"'
+chk "install: differing coder backed up"         'grep -q "old edited coder" "$CH2"/.skills-install-backup/agents/loop-engineer-coder.md.*'
+chk "install: foreign agent untouched"           '[ "$(cat "$CH2/agents/my-own-agent.md")" = mine ]'
+CLAUDE_HOME="$CH2" "$LE/install.sh" >/dev/null
+chk "install: second run makes no new backup"    '[ "$(ls "$CH2/.skills-install-backup/agents" | wc -l | tr -d " ")" = 1 ]'
+
 echo; echo "passed $PASS, failed $FAIL"; [ "$FAIL" = 0 ]

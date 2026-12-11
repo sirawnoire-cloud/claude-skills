@@ -57,6 +57,12 @@ $AG"
 
 --- UNRESOLVED verify-diff VIOLATION (the Stop hook blocks finishing until verify-diff.sh check passes) ---
 $VIOL"
+  if [ "$(jq -r '.team // false' "$STATE" 2>/dev/null)" = "true" ] && [ -f "$SK/team.md" ]; then
+    BLOCK="$BLOCK
+
+--- TEAM MODE is ON for this loop: you are the orchestrator. Rules ($SK/team.md) ---
+$(head -c 9000 "$SK/team.md")"
+  fi
   EX=$("$(dirname "$0")/loop-engineer-ctx.sh" "$CWD" extra consume 2>/dev/null || true)
   [ -n "$EX" ] && BLOCK="$BLOCK
 
@@ -78,7 +84,7 @@ $RB"
 }$BLOCK"
   TK=$(jq -r '.task // ""' "$STATE" | head -c 60); IT=$(jq -r '.iteration // "?"' "$STATE"); PH=$(jq -r '.phase // "?"' "$STATE")
   SPS=$("$(dirname "$0")/loop-engineer-ctx.sh" "$CWD" short 2>/dev/null || true)
-  SYS="${SYS:+$SYS | }loop-engineer: loop resumed from disk (\"$TK\", iteration $IT, phase $PH${SPS:+, $SPS})"
+  SYS="${SYS:+$SYS | }loop-engineer: loop resumed from disk (\"$TK\", iteration $IT, phase $PH${SPS:+, $SPS}$([ "$(jq -r '.team // false' "$STATE" 2>/dev/null)" = "true" ] && printf ', team mode'))"
 fi
 
 [ -z "$OUT" ] && exit 0

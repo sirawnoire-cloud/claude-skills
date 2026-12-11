@@ -8,10 +8,21 @@ CLAUDE="${CLAUDE_HOME:-$HOME/.claude}"
 SK="$CLAUDE/skills/loop-engineer"; HK="$CLAUDE/hooks"; SET="$CLAUDE/settings.json"
 mkdir -p "$SK" "$HK"
 
-for f in SKILL.md VERSION CHANGELOG.md; do cp "$SRC/$f" "$SK/$f"; done
+for f in SKILL.md VERSION CHANGELOG.md team.md; do cp "$SRC/$f" "$SK/$f"; done
 cp "$SRC/verify-diff.sh" "$SK/verify-diff.sh"; chmod +x "$SK/verify-diff.sh"
 for f in recover precompact nudge agent-pre agent-post agent-stop stop ctx journal cutoff; do
   cp "$SRC/hooks/loop-engineer-$f.sh" "$HK/loop-engineer-$f.sh"; chmod +x "$HK/loop-engineer-$f.sh"
+done
+
+# team-mode agents: Claude Code reads agent definitions from ~/.claude/agents. A copy also stays in the skill dir so the
+# self-updater can tell they are current. A differing existing copy is backed up first.
+mkdir -p "$CLAUDE/agents" "$SK/agents"
+for f in "$SRC"/agents/*.md; do
+  n=$(basename "$f"); dest="$CLAUDE/agents/$n"
+  if [ -f "$dest" ] && ! cmp -s "$f" "$dest"; then
+    bk="$CLAUDE/.skills-install-backup/agents"; mkdir -p "$bk"; cp "$dest" "$bk/$n.$(date +%Y%m%d%H%M%S)"
+  fi
+  cp "$f" "$dest"; cp "$f" "$SK/agents/$n"
 done
 
 rm -f "$HK/loop-engineer-update.sh"   # replaced by the generic claude-skills updater

@@ -4,7 +4,7 @@ Personal Claude Code skills, versioned here and kept up to date on every machine
 
 | Skill | What it does |
 | --- | --- |
-| [loop-engineer](loop-engineer/) | Do-check-redo loop until a task passes. Survives compaction/idle via on-disk memory + hooks; enforces its delegation rules mechanically. |
+| [loop-engineer](loop-engineer/) | Do-check-redo loop until a task passes. Survives compaction/idle via on-disk memory + hooks; enforces its delegation rules mechanically. Optional **team mode**: your session orchestrates, a Sonnet coder / Haiku researcher / Opus judge do the bulk work. |
 | [ui-craft](ui-craft/) | Builds web UI that is distinctive, fluidly responsive and alive by default, then verifies it in a real browser (`scripts/preflight.sh`). |
 | [skill-smith](skill-smith/) | Design, write, test and install a Claude Code skill from a plain-language idea (+ validation hook). |
 | [ea-builder](ea-builder/) | Build a MetaTrader 5 Expert Advisor for XAUUSD from a plain-language idea. |
@@ -43,7 +43,7 @@ your next prompt):
    atomically (backup in `<skill>/.bak-<oldversion>/`);
 3. shows a one-line message (`claude-skills updated: ui-craft v2.0.0 -> v2.0.1`) and tells the model to
    re-read the skill if it is in use; every update is logged to `~/.claude/.claude-skills-sync/update.log`.
-   When a real check finds everything current it shows `claude-skills: already latest (loop-engineer v0.5.0, ...)
+   When a real check finds everything current it shows `claude-skills: already latest (loop-engineer v0.6.0, ...)
    - skipped update` to you only (the model's context is untouched). Inside the cooldown, offline, or on any
    failure it prints nothing.
 
@@ -60,8 +60,18 @@ as instructions you have reviewed.
 ## Tests
 
 `bash tests/updater-test.sh` (ETag/cooldown/verification, against a throwaway local server) and
-`bash tests/loop-engineer-test.sh` (hooks, slice context, cutoff recovery, install into a temp `CLAUDE_HOME`).
+`bash tests/loop-engineer-test.sh` (hooks, slice context, cutoff recovery, team mode, usage guard, install into a temp `CLAUDE_HOME`).
 Neither touches your real `~/.claude`.
+
+## loop-engineer team mode
+
+`/loop-engineer team <task>` (or "use the dev team"): the session you are talking to (e.g. Opus, high effort) plans and
+orchestrates; `install.sh` adds three agent definitions to `~/.claude/agents/`: `loop-engineer-coder` (Sonnet, effort
+high, edits only the files it is allowed), `loop-engineer-researcher` (Haiku, read-only), `loop-engineer-judge` (Opus,
+read-only review). Models and effort are set in those files; edit them to change a role. Hooks keep each role on its own
+agent type, and refuse new agents once the plan's 5-hour or weekly usage reaches 95% (reads `~/.claude/usage-cache.json`,
+written by the Enso usage bar). Agent files are install-only: the self-updater never replaces them, because they set tool
+permissions. Playbook: `loop-engineer/team.md`.
 
 ## Maintaining
 

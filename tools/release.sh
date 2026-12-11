@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Regenerate manifest.json for every skill directory (a dir with SKILL.md + VERSION) in this repo.
-# manifest "auto": true  => file may be auto-updated by the sync hook (text only: *.md and VERSION)
+# manifest "auto": true  => file may be auto-updated by the sync hook (text only: *.md and VERSION, except agents/*.md,
+#                           which define tool permissions and are install-only)
 #                  false => code/data (scripts, hooks, json...): never auto-updated; users re-run install.sh
 set -eu
 cd "$(dirname "$0")/.."
@@ -15,7 +16,7 @@ for d in */; do
   files=$(mktemp); : > "$files"
   while IFS= read -r f; do
     rel="${f#"$s"/}"
-    auto=false; case "$rel" in VERSION|*.md) auto=true ;; esac
+    auto=false; case "$rel" in agents/*) auto=false ;; VERSION|*.md) auto=true ;; esac   # agent definitions set tool permissions: install-only
     jq -nc --arg p "$rel" --arg h "$(shasum -a 256 "$f" | cut -d' ' -f1)" --argjson a "$auto" --argjson z "$(wc -c < "$f" | tr -d ' ')" \
       '{path:$p,sha256:$h,auto:$a,size:$z}' >> "$files"
   done < <(find "$s" -type f ! -name .DS_Store ! -name .last-check ! -name update.log ! -path '*/.bak-*' ! -path '*/node_modules/*' ! -name manifest.txt | LC_ALL=C sort)

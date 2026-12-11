@@ -120,10 +120,11 @@ Compaction is lossy. After `/compact` (or auto-compact), a long idle, `--resume`
 
 ### `.loop-engineer-state.json` — machine state, small
 
-`{skill_version, task, criteria, max_iterations, iteration, phase, step, evaluator, baseline, last_feedback, updated_at, plan_source, slices, current_slice}`
+`{skill_version, task, criteria, max_iterations, iteration, phase, step, evaluator, baseline, last_feedback, updated_at, plan_source, slices, current_slice, team}`
 
 - `skill_version`: the contents of `~/.claude/skills/loop-engineer/VERSION` when the loop was created (or last re-synced). Hooks compare it with the installed version to detect that the rules changed mid-loop.
 - `phase`: `executor` | `evaluator` | `between` (iteration finished, next not started).
+- `team`: `true` only in team mode (see "Team mode"). Re-injected with the team rules after compaction.
 - `plan_source`, `slices`, `current_slice`: only for big tasks (see "Big work"). `slices` is `[{id, title, status: pending|active|done|blocked, depends_on: [ids], iter}]`; `iteration` counts within the current sprint. Absent for a single-deliverable task.
 - `step`: one short line — exactly what you are doing or about to do.
 - `evaluator`: `{mode: rule|judge|mixed, commands: [...], rubric: "<path or null>"}` so a fresh context knows what to run.
@@ -143,6 +144,7 @@ Human-readable, short (aim under ~150 lines — it gets re-injected into context
 - code: check edge cases + run the FULL test suite
 - never: delete/weaken tests, hardcode outputs, mock the thing under test, narrow the criteria
 - never load huge files whole (check wc -l / ls -la first; grep/head/awk instead)
+- team mode (only if the user asked): this session orchestrates; executor=loop-engineer-coder (Sonnet), research=loop-engineer-researcher (Haiku), judge=loop-engineer-judge (Opus); state team:true; rules in ~/.claude/skills/loop-engineer/team.md; hooks enforce role->agent type and a usage stop at 95%
 - subagents: default OFF. If used: never trust their reports — re-run the checks yourself + `verify-diff.sh check`; write each result into this memory the moment it returns; record pending agents in state `step`
 - on finish (pass or max_iterations): delete state + memory files, append one line to .loop-engineer-log.jsonl
 ## Goal & criteria
@@ -216,6 +218,10 @@ Also enforced: judge/research agents must be a read-only `subagent_type` (defaul
 **Surviving compaction while agents run**
 - Before spawning, write in state `step` which agents are pending and what each was asked. The moment a result returns, write it into memory (`Done` / `Failed attempts`) before doing anything else.
 - After a recovery, if a pending agent's result is not in memory, assume it was lost: check the disk (`verify-diff.sh check`), then re-spawn or redo only what is missing. Do not wait for a notification that may never arrive.
+
+## Team mode (optional): this session orchestrates, cheaper models do the bulk work
+
+Opt-in per run, because every agent spends plan usage on top of yours: when the user asks for it ("team", "dev team", `/loop-engineer team <task>`, "let Sonnet write it"). Then set `"team": true` in the state file and **read `~/.claude/skills/loop-engineer/team.md`**: the roles (you orchestrate; `loop-engineer-coder` = Sonnet for executor jobs, `loop-engineer-researcher` = Haiku, read-only, for research, `loop-engineer-judge` = Opus, read-only, for judge jobs), when delegating pays and when it does not, the brief template, and the usage guard. Everything in Delegation above still applies. In team mode the hooks also require each role to use its own agent type (that is what carries the model), keep research on the cheap model, and refuse new agents when plan usage is at 95% or more. Without the opt-in, nothing changes: default stays "do it yourself".
 
 ## Remembering past runs (across sessions, not just mid-loop)
 

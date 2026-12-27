@@ -12,9 +12,9 @@
         },
         {
           "path": "SKILL.md",
-          "sha256": "25998f3cdacb82bc72541c07826c0391fd43db8e0fdb086ce9f71044d40c17ec",
+          "sha256": "bc060fc14bef7a9da677aa9897422c5efa6004d96aa108c46f088126b4cd652d",
           "auto": true,
-          "size": 11190
+          "size": 11131
         },
         {
           "path": "VERSION",

@@ -2,7 +2,7 @@
 name: blender-craft
 description: >
   Make 3D for games in Blender (characters, monsters, NPCs, weapons, props, buildings), move it and give it effects,
-  step by step from first shape to professional finish, so the user does not have to send it back again and again. Turns
+  step by step from first shape to professional finish. Turns
   plain, non-technical words into the right technical fix, and measures a model from every side before showing it. Use when
   making, fixing or reviewing any 3D model, rig, pose, animation or game VFX: "make a monster", "model a character", "the
   arm goes through the body", "looks weird / stiff / flat / like a toy", "the hit feels weak", "attack combo", "the hair floats"; Thai: "ปั้น", "โมเดล 3D",

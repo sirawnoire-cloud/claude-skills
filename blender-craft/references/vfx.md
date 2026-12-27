@@ -1,0 +1,55 @@
+# Effects
+
+An effect makes a moment readable. Body, weapon, light, sound and camera agree on **one instant**: the contact.
+
+## Order of work
+1. One sentence: what is it, who does it, how strong beside the others? One main shape, one main colour, one small accent.
+2. The **body** has its own move. Effects on a borrowed move look glued on.
+3. Time the contact. Hang everything on it.
+4. Only then shapes and light, biggest first. Look at it in slow motion: six moments, large.
+5. In the game, in a crowd, on the real ground. Turn the sound off: is the hit still felt?
+
+## Making it beautiful
+Correct timing makes a skill *felt*; this makes it *remembered*. Learned by redrawing a real skill until it held up [seen].
+
+1. **Draw its name.** Every skill has one picture that no other skill has: "twin fang" bites with two teeth, "last lamp" puts the light out. Say it in one sentence before drawing.
+   White needles, a star and a ring on the ground fit every skill, so they belong to none. Cover the name: can a stranger guess it?
+2. **Three acts**: a stroke that leads the eye in, the signature picture on the target, the remains. One instant with everything in it is a pile.
+3. **A shape with a big belly and a thin end.** Hooks, teeth, petals, waves: thick to thin, curved. Straight bars and even rings look like signs.
+4. **Colour carries it, white only accents.** Most of the area is the strong main colour, a thin near-white core, a dark edge. An all-white effect has no colour and no volume.
+5. **A dark twin behind.** The same shape, a little bigger and nearly black in the main colour, under the bright one: depth, and it reads on dark **and** light ground.
+6. **One family a class**: its own two or three colours and one form language (thief: thin hooks and smoke; smith: heavy blocks and sparks). Shared flashes take the skill's colour too.
+7. **It leaves well**: bright to main to dark, eaten from the tail, slivers that fly on the way of the cut, last a wisp. Never everything gone in one picture.
+8. **Half as many shapes.** Take one away; if nobody misses it, it was noise.
+
+Then the look test, large, about seven moments (start, stroke, contact, signature, peak, breaking up, last):
+- struck to the **right, left, toward and away from** the camera: shapes made for one side turn up behind the hero's back on the other
+- on dark and on light ground; on a small and on a large target; can the target still be seen at the peak?
+- all skills of the class in one sheet: any two alike? is the plain attack the quietest?
+- old over new, numbered, for the user. Something looks like another thing (teeth like rabbit ears)? Change the shape, not the glow.
+
+Work in the project's own effects room and with its own drawing code when it has them; no new library for a look.
+
+## Basic to master
+1. **Stop at the hit**: both bodies freeze 35-60 ms for a plain hit, about 100 strong, 140 critical; the one hit trembles and is pushed when it ends.
+2. **Flash** on the one who is hit, one or two pictures long.
+3. **Trail** along the weapon's **real** path, sharp at the head, frayed at the tail. Not a ready-made arc.
+4. **Bits** that say what was hit: splinters, leaves, sparks, fur. Start them about 45 ms late so the flash is seen.
+5. **Three steps of life**: fast start, peak in the first quarter, quiet end. Flat styles break up into holes; only light fades.
+6. **Three sizes**: one big and slow, some medium, many small and fast.
+7. **Three colours**: hot middle, main, darker edge. White only at the instant of contact.
+8. **Camera**: a small knock in the direction of the blow, for strong hits only.
+9. **Warning on the ground** for attacks the player must leave: the real reach, no more, no less.
+10. **Quiet by rank**: the plain attack is the quietest thing on screen, so the great skill can be great.
+
+## Keep in mind
+- Brightness order: effects, then figures, then things to use, then ground. Nothing that lasts may be bright.
+- Fix a meaning for each colour (friend, foe, heal, poison) and keep it.
+- The trail lies in the plane of the arm. A blow seen edge-on still needs some width.
+- What flies has its head where it is and its tail behind it, never past the shooter.
+- No fast full-screen flashing (more than three a second is a danger to some people); offer a calm mode.
+- Speed: few draws, a fixed number of particles that overwrite the oldest, short lives.
+
+## Where to make it
+Movement and hard bits (shards, rings, ghosts of a mesh) can come from Blender as a model with a clip. Glow, trails, sparks and smoke belong in the **game engine**:
+Blender's particles and shaders do not travel through glTF. For a prototype in Blender, render a sheet of pictures, and say that it is a sheet.

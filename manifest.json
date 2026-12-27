@@ -1,6 +1,83 @@
 {
   "schema": 1,
   "skills": {
+    "blender-craft": {
+      "version": "1.0.0",
+      "files": [
+        {
+          "path": "CHANGELOG.md",
+          "sha256": "ad9c98e93ab316166161725e617cddf731e1a05cc1f761a68199d65a6863ec99",
+          "auto": true,
+          "size": 448
+        },
+        {
+          "path": "SKILL.md",
+          "sha256": "c4c5a0e5a444ebebf53303fd369884cc00dd29311e5af9b3890a492aef85dd75",
+          "auto": true,
+          "size": 9963
+        },
+        {
+          "path": "VERSION",
+          "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+          "auto": true,
+          "size": 6
+        },
+        {
+          "path": "references/build.md",
+          "sha256": "001c19fc8b469569b55e9f66a2ed7565eb7673b61d3987b7311695603cbe66fd",
+          "auto": true,
+          "size": 3948
+        },
+        {
+          "path": "references/ladder.md",
+          "sha256": "dbd20223f1d3a179c1ea1862138ed843edd830c65fe2393be1aa17937bb25b2e",
+          "auto": true,
+          "size": 5710
+        },
+        {
+          "path": "references/motion.md",
+          "sha256": "2047c6e96676ed23ed3d92a7b5a87bdf430d82caff71c4923e3d9a46dd76fff1",
+          "auto": true,
+          "size": 9196
+        },
+        {
+          "path": "references/plain-words.md",
+          "sha256": "83520b8d1f39bcc7508b44af76aeb06c5c214f644e00dd9f65eeeee8a0242c5f",
+          "auto": true,
+          "size": 7306
+        },
+        {
+          "path": "references/vfx.md",
+          "sha256": "a54f3bde1d75bf9384a73542786c2c40148733cc6de5e87c2ea9af9ee7f642b5",
+          "auto": true,
+          "size": 4705
+        },
+        {
+          "path": "scripts/check.py",
+          "sha256": "bb9c1c61d33634c7cb0e73583b743511ac867e9b690e1867ba7a2538e63d77f3",
+          "auto": false,
+          "size": 47037
+        },
+        {
+          "path": "scripts/check.sh",
+          "sha256": "49240d02ac33ab544cb981f96e7d789d9b6966ce3f8349c5dadc980d2a82a7c2",
+          "auto": false,
+          "size": 1059
+        },
+        {
+          "path": "templates/brief.md",
+          "sha256": "ec68da32dc5941f90366a35af32d59a89f2f35e9c8ab109cd2717a87b19f0df9",
+          "auto": true,
+          "size": 617
+        },
+        {
+          "path": "templates/faults.md",
+          "sha256": "b57fac954c5d309596ad26119b9304c0bad963022d7852c2d39cb7a5260f385e",
+          "auto": true,
+          "size": 255
+        }
+      ]
+    },
     "claude-handoff": {
       "version": "1.0.0",
       "files": [

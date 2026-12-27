@@ -112,7 +112,7 @@ if it is special to the project), then fix the model.
 
 - **Modelling from imagination.** The largest jump in quality came from measuring an approved picture instead.
 - **Research that stays text.** Reading ten pages and then inventing the angles gives an odd pose. Start from recorded motion, look at real pictures, write the pose card,
-  and lay your pose beside the picture (`--ref-pose`): references/motion.md.
+  and lay your pose beside the picture (`--ref-pose`); see [references/motion.md](references/motion.md).
 - **Legs from life, arms from fantasy.** A real run with both hands nailed in the air. Holding at rest, on guard and on the run are three different poses: motion.md, "Holding things".
 - **Only the front.** Flat backs, armour that is armour from one side only.
 - **Thumbnails.** A fault you cannot see at 200 pixels fills the user's screen.

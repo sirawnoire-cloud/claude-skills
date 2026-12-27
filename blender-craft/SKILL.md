@@ -80,6 +80,9 @@ After rungs 3, 4, 5, 6 and 7, and before the user sees anything:
 It opens the model in a Blender without a window, never saves it, and leaves an open Blender alone. If Blender is missing it says so:
 then report the model as **not checked**, never as fine.
 
+Effects have a check of their own, `scripts/fx.sh`: it reads pictures the game takes of itself and finds effects that are too early, on the wrong side, all white,
+in the way, alike. How to feed it: [references/vfx.md](references/vfx.md). Run it after rung 8 on **all** effects, not on the one that was named.
+
 1. **FAIL: fix it.** **WARN: fix it, or write down why it is meant** (a dead body may sink into the ground).
 2. **Then open every sheet it lists and look, one by one.** The numbers cannot see ugly. `turn.png` (8 sides, twice), `shape.png`
    (black, coloured and grey, at game size), `moves/NAME.png` for each move (front, side, game camera, from behind, black). Ask of each picture: *what would the user point at?* Write down **all** faults first, then

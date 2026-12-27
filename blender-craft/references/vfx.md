@@ -28,6 +28,20 @@ Then the look test, large, about seven moments (start, stroke, contact, signatur
 - all skills of the class in one sheet: any two alike? is the plain attack the quietest?
 - old over new, numbered, for the user. Something looks like another thing (teeth like rabbit ears)? Change the shape, not the glow.
 
+### Measured: `fx.sh`
+```bash
+~/.claude/skills/blender-craft/scripts/fx.sh SHOTS.json [--only 'regex'] [--out DIR]
+```
+The game photographs itself; the check reads the pictures. It finds: nothing to see, behind the striker, misses the target, strongest at the wrong moment, vanishes in one direction,
+hides the target, crowded, all white, hard to see on a ground colour, lingers, gone at once, no reaction, dangerous flicker, two skills alike, plain attack too loud. FAIL: fix. WARN: fix, or write down why it is
+meant (ice stays because it holds him). **It cannot see ugly**: open every `fx-*.png` it lists and ask of each row whether the name can be guessed.
+
+- **The project has a script that takes the pictures?** Run it after every change to an effect, a move or a class colour; without `--only` before a release.
+- **It has none? Write one first**, once; it pays back with the second effect. A page or scene of its own, no player, time stepped by hand, a fixed seed. For each act and each of four directions,
+  about 48 moments 33 ms apart, each drawn four times: whole | effects hidden | the struck one alone on #00ff00 | the striker alone on #00ff00. The exact layout is at the top of `scripts/fx.py`. Let it list the acts from
+  the game's own data, so a new skill is checked without anybody remembering it: every skill, plain attack, monster move, heal, level-up, death. Do not write into a folder a running game watches.
+- Exit 0 nothing or warnings, 1 FAIL, 2 could not run. "Could not run" is never "fine".
+
 Work in the project's own effects room and with its own drawing code when it has them; no new library for a look.
 
 ## Basic to master

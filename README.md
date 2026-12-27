@@ -6,7 +6,7 @@ Personal Claude Code skills, versioned here and kept up to date on every machine
 | --- | --- |
 | [loop-engineer](loop-engineer/) | Do-check-redo loop until a task passes. Survives compaction/idle via on-disk memory + hooks; enforces its delegation rules mechanically. Optional **team mode**: your session orchestrates, a Sonnet coder / Haiku researcher / Opus judge do the bulk work. |
 | [ui-craft](ui-craft/) | Builds web UI that is distinctive, fluidly responsive and alive by default, then verifies it in a real browser (`scripts/preflight.sh`). |
-| [blender-craft](blender-craft/) | Makes 3D for games in Blender (characters, monsters, props), moves it and gives it effects, rung by rung with a gate at each; turns plain words into technical fixes and measures a model from 8 sides (`scripts/check.sh`) before the user sees it. |
+| [blender-craft](blender-craft/) | Makes 3D for games in Blender (characters, monsters, props), moves it and gives it effects, rung by rung with a gate at each; turns plain words into technical fixes and measures a model from 8 sides (`scripts/check.sh`) and effects from the game's own pictures (`scripts/fx.sh`) before the user sees it. |
 | [skill-smith](skill-smith/) | Design, write, test and install a Claude Code skill from a plain-language idea (+ validation hook). |
 | [ea-builder](ea-builder/) | Build a MetaTrader 5 Expert Advisor for XAUUSD from a plain-language idea. |
 | [claude-handoff](claude-handoff/) | Hand the current conversation off to a fresh background agent. |
@@ -63,7 +63,7 @@ as instructions you have reviewed.
 `bash tests/updater-test.sh` (ETag/cooldown/verification, against a throwaway local server) and
 `bash tests/loop-engineer-test.sh` (hooks, slice context, cutoff recovery, team mode, usage guard, install into a temp `CLAUDE_HOME`).
 Neither touches your real `~/.claude`. `bash tests/blender-craft-test.sh` builds small models with planted
-faults and proves the model check finds each one (needs Blender, skips without it).
+faults and proves the model check finds each one (needs Blender, skips without it); `bash tests/fx-test.sh` does the same for the effects check.
 
 ## loop-engineer team mode
 

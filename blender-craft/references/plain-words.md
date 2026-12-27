@@ -11,6 +11,7 @@ for the number.
 | "ดูแปลกๆ" / looks weird | proportion or pose, rarely detail | `--ref` overlay, the black shape | the largest red or blue patch first |
 | "หัวกลมดิ๊ก", "เหมือนเด็กหัดทำ" | plain ball, features too high | front and side at eye level | rings with cheeks and chin, flatter front, eyes lower |
 | "ผมเหมือนกะลา / ก้อนลอยๆ" | hair is one shell or loose lumps | back and top | locks from one crown point over a cap, big ones first, uneven |
+| "หัวสูง", "ผมลอย", "ผมเหมือนฝาครอบ" | hair stands on a bigger egg than the skull; hairline too high | "hair" (edge off the skin); each style front, side, back, without band or hat | grow it from the skin, thin at the edge, hairline and fringe lower, wider not higher: "Hair" in build.md. Look at **all** styles |
 | "ผอม / อกใหญ่ / เอวหาย" | widths do not follow the picture | `--measure` against the model | set the width at that height |
 | "แบนๆ" (back or side) | nothing was designed there | `turn.png` back row; "plain back" | a big shape, folds, a seam |
 | "เหมือนเอาสีทา", "ลักไก่" | clothes are colour, not pieces, often front only | "painted on"; hide the body, look from behind | build the garment: thickness, hem, neck opening, all round. Go through **all** the clothes, not just the one named |
@@ -40,6 +41,10 @@ for the number.
 | "วิ่งถืออาวุธแปลก", "วิ่งแขนแข็ง", "วิ่งเหมือนกางปีก" | legs from a real run, hands nailed in the air | give the arms back their real swing; blades low and back along the forearm |
 | "แขนกาง", "ท่านักเลง" | default pose never relaxed | arms down, elbows bent, weight on one leg |
 | "ผ้าแข็งเหมือนกระดาน" | cloth is one stiff strip | cloth simulation or a chain of many bones, pinned at the top |
+| "ตีต่อกันแล้วสะดุด", "คอมโบไม่ลื่น" | the next blow starts elsewhere, or he stands up between blows | end of one = ready of the next ("joins"); combat.md, "A chain" |
+| "ตัวขาดเป็นสองท่อน" (striking on the run) | upper and lower half share nothing | waist half and half; hips from the legs |
+| "ไหล่ยุบ", "ศอกเหมือนหลอดงอ", "ข้อมือบิด" | skeleton, not the pose | `--stress`; skeleton.md: collarbone, rings at the joint, second forearm bone |
+| "ดาบหลุดมือ", "อาวุธไม่อยู่ในมือ" | hangs on the wrong bone, or on both hands | one place in the hand; the second hand follows ("grip") |
 | "กระตุก" | loop does not close, or no blend | first = last picture; blend 50-150 ms |
 
 ## Hits and effects
@@ -47,6 +52,9 @@ for the number.
 | They say | It usually means | Fix |
 |---|---|---|
 | "ไม่มีแรง", "เบา" | no wait before, no stop at the hit | longer hold after, freeze at contact, push. **Not more sparks** |
+| "ยังไม่ทันฟันก็โดนแล้ว", "ดาเมจไม่ตรง" | the game's hit moment and the picture disagree | `--moves`; move the blow in the clip to the game's moment |
+| "ฟันไม่ถึงแต่โดน" | reach of rule and picture differ | step in, lunge, longer trail |
+| "กดแล้วไม่ออก", "ติดท่า" | no place where the move may be cut | combat.md, "Cutting in" |
 | "หน่วง", "ช้า" | the player's own wind-up is too long | shorten before the hit, not after |
 | "อยากให้สวยๆ", "ไม่สวย", "ธรรมดา", "เหมือนกันหมด" | no picture of its own; all white; one layer | "Making it beautiful" in vfx.md: draw the name, three acts, strong colour with a dark twin behind |
 | "รก", "ลายตา" | many shapes equally big and bright | one big, the rest small, dark and short |

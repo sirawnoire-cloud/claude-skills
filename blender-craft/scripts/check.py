@@ -4,7 +4,8 @@
 #
 #   check.sh MODEL [--out DIR] [--elev 50] [--px 96] [--budget 12000] [--floating-ok REGEX] [--hover]
 #            [--ref PICTURE [--ref-yaw 0]] [--prev OLD_MODEL] [--against OTHER_MODEL ...] [--clips REGEX|none] [--front -y]
-#            [--color-prop NAME] [--ref-pose CLIP@0.4]   (compare the picture with a moment of a clip, not with the rest pose)
+#            [--stress]  (bend the skeleton to its limits)   [--moves moves.json]  (when each blow lands, how far, what follows)
+#            [--weapon REGEX|none] [--color-prop NAME] [--ref-pose CLIP@0.4]   (compare the picture with a moment of a clip, not with the rest pose)
 #   check.sh --measure PICTURE            only measure a reference picture (before building)
 #
 # Exit code: 0 clean or warnings only, 1 at least one FAIL, 2 could not run.
@@ -26,6 +27,8 @@ SIDE = {0: "front", 45: "front-left", 90: "left", 135: "back-left", 180: "back",
 FRONT = {"-y": 0, "+y": 180, "y": 180, "+x": 90, "x": 90, "-x": 270}
 STANDS = re.compile(r"idle|rest|stand|ready|guard|stance", re.I)
 RUNS = re.compile(r"run|sprint|jog", re.I)
+ARMS_ = re.compile(r"weapon|sword|blade|knife|dagger|axe|mace|hammer|spear|staff|wand|(?<![a-z])bow(?![a-z])|shield|gun", re.I)
+HARD = re.compile(r"armou?r|plate|buckle|horn|metal|helm|pauldron|sword|blade|dagger|(?<![a-z])axe|shield", re.I)
 LOOPS = re.compile(r"idle|walk|run|rest|loop|fly|swim|hover|ready|stand", re.I)
 report = {"checks": [], "sheets": {}}
 
@@ -750,6 +753,358 @@ def frozen_arms(limb, size):
     return f"the feet travel {foot / size:.0%} of the size, the hands only {hand / size:.0%}: frozen arms (right only if both hands hold one thing)"
 
 
+# ---------- skeleton ----------
+def bone_like(arm, words, side=None):
+    """The first bone (nearest the root) whose name fits, left or right by name."""
+    for b in arm.data.bones:
+        if not re.search(words, b.name, re.I) or re.search(r"ik|pole|target|ctrl|twist|roll", b.name, re.I):
+            continue
+        m = re.search(r"(?:^|[^a-z])(l|r|left|right)(?:$|[^a-z])|(left|right)", b.name, re.I)
+        if side is None or (m and (m.group(1) or m.group(2))[0].lower() == side):
+            return b.name
+    return None
+
+
+def check_bones(g, arm):
+    """Faults of the skeleton itself, before anything moves."""
+    bones = [b for b in arm.data.bones if b.name != "neutral_bone"]
+    names = {b.name for b in bones}
+    swap = {"l": "r", "r": "l", "left": "right", "right": "left"}
+    def other(n):
+        def turn(m):
+            w = swap[m.group(0).lower()]
+            return w.upper() if m.group(0).isupper() else w.capitalize() if m.group(0)[0].isupper() else w
+        return re.sub(r"(?<![A-Za-z])(left|right|l|r)(?![A-Za-z])|left|right", turn, n, count=1, flags=re.I)
+    alone = [n for n in sorted(names) if other(n) != n and other(n) not in names]
+    roots = [b.name for b in bones if not b.parent]
+    many, bend = 0, {}
+    for o in g.obs:
+        if not any(m.type == "ARMATURE" for m in o.modifiers):
+            continue
+        vg = [v.name for v in o.vertex_groups]
+        me = o.data
+        hard = np.zeros(len(me.vertices), bool)
+        if HARD.search(o.name) and len({x.group for v in me.vertices for x in v.groups if x.weight > 0.5}) <= 3:
+            hard[:] = True
+        else:
+            idx = {i for i, m in enumerate(me.materials) if m and HARD.search(m.name)}
+            for p in me.polygons:
+                if p.material_index in idx:
+                    hard[list(p.vertices)] = True
+        for v in me.vertices:
+            w = [x.weight for x in v.groups if x.weight > 0.01 and x.group < len(vg) and vg[x.group] in names]
+            many += len(w) > 4
+            if hard[v.index] and len(w) > 1 and max(w) < 0.9 * sum(w):
+                bend[o.name] = bend.get(o.name, 0) + 1
+    report["skeleton"] = {"bones": len(bones), "roots": roots, "without_partner": alone}
+    bad = []
+    if len(roots) > 1:
+        bad.append(f"{len(roots)} bones have no parent ({', '.join(roots[:4])}): moving the figure leaves some behind; hang all on one root")
+    if alone:
+        bad.append(f"left and right do not match: {', '.join(alone[:5])} has no partner")
+    if many:
+        bad.append(f"{many} points follow more than 4 bones: most games keep 4 and drop the rest, the skin will differ from Blender")
+    say("WARN" if bad else "ok", "skeleton", "; ".join(bad) if bad else f"{len(bones)} bones, one root")
+    if bend:
+        say("WARN", "hard parts", "metal and horn must follow one bone, these bend like rubber: " + ", ".join(f"{k} ({n} points)" for k, n in sorted(bend.items(), key=lambda x: -x[1])[:5]))
+
+
+def turn_bone(arm, name, q):
+    """Turn a bone round its own head by a turn given in the world."""
+    pb = arm.pose.bones[name]
+    inv = arm.matrix_world.to_quaternion().inverted()
+    m = pb.matrix.copy()
+    at = m.translation.copy()
+    r = (inv @ q @ inv.inverted()).to_matrix().to_4x4()
+    pb.matrix = Matrix.Translation(at) @ r @ Matrix.Translation(-at) @ m
+    bpy.context.view_layer.update()
+
+
+def aim_bone(arm, name, tip, to):
+    """Turn a bone so that the joint below it lies in direction `to`."""
+    p = arm.pose.bones
+    d = arm.matrix_world.to_3x3() @ ((p[tip].head if tip else p[name].tail) - p[name].head)
+    turn_bone(arm, name, d.rotation_difference(Vector(to)))
+
+
+def stress(g, a, arm, cam, out, size):
+    """Five poses that no clip should need, but every good skeleton survives."""
+    find = lambda *w: {s: next((b for b in (bone_like(arm, x, s) for x in w) if b), None) for s in "lr"}
+    up, low, hand = find(r"upper.?arm", r"^(?!.*(fore|lower)).*arm"), find(r"fore|lower.?arm|elbow"), find(r"hand|wrist")
+    shin, foot = find(r"shin|calf|lower.?leg|knee", r"^(?!.*up).*leg"), find(r"foot|ankle")
+    thigh = find(r"thigh|up.?leg|upper.?leg", r"leg", r"hip")
+    if any(thigh[s] == shin[s] for s in "lr"):
+        thigh = dict.fromkeys("lr")
+    spine = [b.name for b in arm.data.bones if re.search(r"spine|chest|torso|abdomen|^body$", b.name, re.I) and not re.search(r"ik|ctrl", b.name, re.I)]
+    fr = {"-y": (0, -1, 0), "+y": (0, 1, 0), "y": (0, 1, 0), "+x": (1, 0, 0), "x": (1, 0, 0), "-x": (-1, 0, 0)}[a.front]
+    F, Z = Vector(fr), Vector((0, 0, 1))
+    Lft = Z.cross(F)  # the figure's own left
+    side = {"l": Lft, "r": -Lft}
+    from mathutils import Quaternion
+    def arms(to):
+        for s in "lr":
+            aim_bone(arm, up[s], low[s], to(s))
+            aim_bone(arm, low[s], hand[s], to(s))
+    def curl(axis, deg):
+        for n in spine:
+            turn_bone(arm, n, Quaternion(axis, math.radians(deg / len(spine))))
+    def sit():
+        for s in "lr":
+            aim_bone(arm, thigh[s], shin[s], F + side[s] * 0.15)
+            aim_bone(arm, shin[s], foot[s], -Z)
+    def crossed():
+        for s in "lr":
+            aim_bone(arm, up[s], low[s], F - Z * 0.35 + side[s] * 0.25)
+            aim_bone(arm, low[s], hand[s], F * 0.5 - side[s])
+    have_arms = all(up.values()) and all(low.values())
+    have_legs = all(thigh.values()) and all(shin.values())
+    todo = [("arms up", have_arms, lambda: arms(lambda s: Z + side[s] * 0.1)), ("arms crossed", have_arms, crossed),
+            ("deep bow", bool(spine), lambda: curl(Z.cross(F), 75)), ("sitting", have_legs, sit), ("twist", bool(spine), lambda: curl(Z, 60))]
+    if not any(t[1] for t in todo):
+        say("skip", "extreme poses", "bone names say nothing about arms, legs or spine: bend it by hand and look")
+        return
+    arm.data.pose_position = "POSE"
+    if arm.animation_data:
+        arm.animation_data.action = None
+        arm.animation_data.use_nla = False
+    E = np.unique(np.sort(np.concatenate([g.T[:, [0, 1]], g.T[:, [1, 2]], g.T[:, [2, 0]]]), axis=1), axis=0)
+    def clear():
+        for pb in arm.pose.bones:
+            pb.matrix_basis = Matrix()
+        bpy.context.view_layer.update()
+    clear()
+    rest = g.moved()
+    L0 = np.linalg.norm(rest[E[:, 0]] - rest[E[:, 1]], axis=1)
+    rows, bad, left = [], [], [t[0] for t in todo if not t[1]]
+    for name, can, do in todo:
+        if not can:
+            continue
+        clear()
+        do()
+        P = g.moved()
+        L = np.linalg.norm(P[E[:, 0]] - P[E[:, 1]], axis=1)
+        k = (L > L0 * 2.5) & (L - L0 > size * 0.04)
+        if k.sum() > 3:
+            i = int(np.argmax(np.where(k, L - L0, 0)))
+            bad.append(f"{name}: {int(k.sum())} edges pulled long ({near(rest[E[i, 0]], g.M[np.argmax((g.T == E[i, 0]).any(1))])})")
+        rows.append([on(cam_at(cam, P, y + FRONT[a.front], 12, f"{name} | {w}")) for y, w in ((0, "front"), (45, "front-left"), (90, "left"), (180, "back"))])
+    clear()
+    arm.data.pose_position = "REST"
+    bpy.context.view_layer.update()
+    save_px(os.path.join(out, "stress.png"), grid(rows))
+    report["sheets"]["stress"] = "stress.png (the skeleton at its limits: look at shoulders, elbows, hips, belly)"
+    more = f" (not tried, bones not found: {', '.join(left)})" if left else ""
+    say("WARN" if bad else "ok", "extreme poses", ("skin tears: " + "; ".join(bad) if bad else f"nothing tears in {len(rows)} poses; look at the sheet for thin elbows and flat shoulders") + more)
+
+
+def check_hair(g, bone, names):
+    """Hair must grow out of the head. Modelled on a bigger egg, its lower edge stands off all round: it looks like a lid, and the head too tall."""
+    of_head = [i for n, i in names.items() if re.search(r"head|skull", n, re.I)]
+    hairy = lambda n: re.search(r"hair", str(n), re.I) and not re.search(r"hat|helm", str(n), re.I)
+    tuft = np.array([bool(re.search(r"hair", str(m), re.I)) for m in g.M])
+    owner = np.zeros(len(g.P), int)
+    for i, (s, e, _) in enumerate(g.part_name):
+        owner[s:e] = i
+    first = owner[g.T[:, 0]]
+    named = np.array([bool(re.search(r"hair", n, re.I)) for *_, n in g.part_name])
+    skin = np.array([bool(re.search(r"skin|face|scalp|head", str(m), re.I)) for m in g.M])
+    skull = np.isin(bone[g.T], of_head).all(1) & ~tuft & ~named[first] & skin
+    if not of_head or skull.sum() < 20:
+        return
+    sp = g.P[np.unique(g.T[skull])]
+    lo, hi = sp.min(0), sp.max(0)
+    wide, tall = float(hi[0] - lo[0]), float(hi[2] - lo[2])
+    mid = (lo + hi) / 2
+    sk = tree(g.P, g.T[skull])
+    got, bad = {}, []
+    for i, (_, _, n) in enumerate(g.part_name):
+        sel = (first == i) & (tuft | named[first])
+        if sel.sum() < 20 or (named[i] and not hairy(n)):
+            continue
+        tr = tree(g.P, g.T[sel])
+        rim = []
+        for k in range(36):  # round the head: the lowest place that hair still covers, and how far off the skin it hangs there
+            d = Vector((math.sin(k * math.pi / 18), -math.cos(k * math.pi / 18), 0))
+            for z in np.linspace(lo[2] + tall * 0.3, hi[2] - tall * 0.1, 24):
+                o = Vector((mid[0], mid[1], z))
+                a_, b_ = sk.ray_cast(o + d * wide * 3, -d), tr.ray_cast(o + d * wide * 3, -d)
+                if a_[0] is None or b_[0] is None or b_[3] > a_[3]:
+                    continue
+                inner = tr.ray_cast(a_[0] + d * wide * 1e-3, d)  # the side of the hair that faces the skin
+                rim.append(inner[3] / wide if inner[0] is not None else 0.0)
+                break
+        if len(rim) < 9:
+            continue
+        top = float(g.P[np.unique(g.T[sel])][:, 2].max() - hi[2]) / tall
+        got[n] = {"edge_off_skin": round(float(np.median(rim)), 3), "above_skull": round(top, 3)}
+        if np.median(rim) > 0.05:
+            bad.append(f"{n}: its lower edge stands {np.median(rim):.0%} of the head's width off the skin")
+        elif top > 0.3:
+            bad.append(f"{n}: rises {top:.0%} of the head's height above the skull")
+    if got:
+        report["hair"] = got
+        say("WARN" if bad else "ok", "hair", f"{len(bad)} of {len(got)} sit like a lid: " + "; ".join(bad[:10]) if bad else f"{len(got)} sit on the head")
+
+
+# ---------- fighting ----------
+def held_things(g, bone, bname, a):
+    """Points of each weapon, one group for each thing."""
+    if a.weapon == "none":
+        return {}
+    word = re.compile(a.weapon, re.I) if a.weapon else ARMS_
+    fits = np.zeros(len(g.P), bool)
+    of = np.zeros(len(g.P), int)
+    for i, (s, e, n) in enumerate(g.part_name):
+        of[s:e] = i
+        # a whole figure may be called after its weapon ("hero-sword"): then its name says nothing about its parts
+        fits[s:e] = bool(word.search(n)) and len(set(bone[s:e])) <= 3
+    mats = {m for m in set(g.M) if word.search(str(m))}
+    if mats:
+        fits[np.unique(g.T[np.isin(g.M, list(mats))])] = True
+    for i, n in bname.items():
+        if word.search(n):
+            fits[bone == i] = True
+    got = {}
+    for key in {(int(x), int(y)) for x, y in zip(of[fits], bone[fits])}:
+        v = np.where(fits & (of == key[0]) & (bone == key[1]))[0]
+        if len(v) >= 4:
+            got[f"{g.part_name[key[0]][2]}" + (f" on {bname[key[1]]}" if key[1] in bname else "")] = v[:: max(1, len(v) // 200)]
+    return got
+
+
+def drift(P0, P, h0, h):
+    """How far the hand has slid along the thing, seen from the thing (turning it in the fist is no drift)."""
+    c0, c = P0.mean(0), P.mean(0)
+    u, _, vt = np.linalg.svd((P0 - c0).T @ (P - c))
+    d = np.sign(np.linalg.det(vt.T @ u.T))
+    R = vt.T @ np.diag([1, 1, d]) @ u.T
+    return float(np.linalg.norm(R.T @ (h - c) + c0 - h0))
+
+
+def leaves_hand(things, frames, hand, size):
+    """`hand`: for each moment the places of both hands."""
+    got = []
+    for name, v in things.items():
+        near0 = [float(np.linalg.norm(frames[0][v] - h, axis=1).min()) for h in hand[0]]
+        if min(near0) > size * 0.12:
+            continue  # sheathed, or lying about
+        # one hand may let go of a long handle, or pass it to the other: the thing is lost when both have moved along it
+        slid = [min(drift(frames[0][v], P[v], hand[0][i], h[i]) for i in range(len(h)) if near0[i] <= size * 0.12) for P, h in zip(frames, hand)]
+        free = [min(float(np.linalg.norm(P[v] - q, axis=1).min()) for q in h) for P, h in zip(frames, hand)]
+        t = int(np.argmax(slid))
+        if slid[t] > size * 0.05 and free[t] > min(near0) + size * 0.03 or slid[t] > size * 0.15:
+            got.append((slid[t], t, name))
+    return got
+
+
+def fps():
+    r = bpy.context.scene.render
+    return r.fps / r.fps_base
+
+
+def joints(arm):
+    return {b.name: np.array(arm.matrix_world @ b.head) for b in arm.pose.bones if b.name != "neutral_bone"}
+
+
+def check_fight(g, a, arm, acts, things, bone, names, size):
+    """Does the picture agree with the numbers of the game, and does one move flow into the next?"""
+    plan = {}
+    if a.moves:
+        plan = json.load(open(a.moves))
+        if not isinstance(plan, dict) or not all(isinstance(v, dict) for v in plan.values()):
+            raise RuntimeError(f"{a.moves}: expected {{\"Clip\": {{\"contact\": 160, \"reach\": 1.3, \"next\": [\"Clip2\"]}}}}")
+    by = {x.name: x for x in acts}
+    every = {x.name for x in actions_of(arm)}
+    lost = sorted({n for k, v in plan.items() for n in (k, *v.get("next", []))} - every)
+    if lost:
+        say("FAIL", "moves", f"the list names clips that do not exist: {', '.join(lost[:6])}; there are: {', '.join(sorted(every))[:300]}")
+
+    # joins
+    pairs = [(k, n) for k, v in plan.items() for n in v.get("next", []) if k in by and n in by]
+    told = {p[0] for p in pairs}
+    for n in by:
+        m = re.match(r"^(.*?)(\d+)$", n)
+        follow = m and f"{m.group(1)}{int(m.group(2)) + 1}"
+        if follow in by and n not in told:
+            pairs.append((n, follow))
+    gaps = []
+    for x, y in pairs:
+        play(arm, by[x], 1)
+        p = joints(arm)
+        play(arm, by[y], 0)
+        q = joints(arm)
+        worst = max(p, key=lambda n: np.linalg.norm(p[n] - q[n]))
+        d = float(np.linalg.norm(p[worst] - q[worst])) / size
+        gaps.append((d, f"{x} > {y}: {worst} is {d:.0%} of the size away"))
+    if gaps:
+        gaps.sort(key=lambda t: -t[0])
+        bad = [t[1] for t in gaps if t[0] > 0.1]
+        report.setdefault("faults", {})["joins"] = bad
+        say("WARN" if bad else "ok", "joins", f"{len(bad)} of {len(gaps)} joins jump, a short blend will smear them: " + "; ".join(bad[:5]) if bad else f"{len(gaps)} joins, the worst is {gaps[0][0]:.0%} of the size")
+
+    # when it lands, how far it reaches
+    hits = {k: v for k, v in plan.items() if k in by and v.get("contact") is not None}
+    if not hits:
+        if not a.moves:
+            say("skip", "hit moment", "no list of blows given (--moves): whether the damage falls when the weapon lands is NOT checked")
+        return
+    hands, feet = limbs(arm)
+    v = np.concatenate(list(things.values())) if things else None
+    if v is None:
+        ids = [names[n] for n in (*(hands or ()), *(feet or ())) if n in names]
+        v = np.where(np.isin(bone, ids))[0] if ids else np.array([], int)
+        if len(v) < 4:
+            v = np.arange(len(g.P))
+        v = v[:: max(1, len(v) // 600)]
+    ahead = np.array({"-y": (0, -1, 0), "+y": (0, 1, 0), "y": (0, 1, 0), "+x": (1, 0, 0), "x": (1, 0, 0), "-x": (-1, 0, 0)}[a.front])
+    bad, table = [], {}
+    for k, m in hits.items():
+        act = by[k]
+        f0, f1 = act.frame_range
+        ms = (f1 - f0) / fps() * 1000
+        n = int(min(150, max(12, round(ms / 1000 * 60))))
+        pts = []
+        for i in range(n + 1):
+            play(arm, act, i / n)
+            pts.append(g.moved()[v])
+        step = ms / n
+        # a whole weapon: its fast end, not one stray point
+        sp = np.array([float(np.percentile(np.linalg.norm(q - p, axis=1), 95)) for p, q in zip(pts, pts[1:])])
+        if sp.max() < size * 0.002:
+            bad.append(f"{k}: nothing strikes in this clip")
+            continue
+        lands = m["contact"] if isinstance(m["contact"], list) else [m["contact"]]
+        # a blow: from half of the top speed until it has nearly stopped
+        blows, i = [], 0
+        while i < n:
+            if sp[i] < sp.max() * 0.5:
+                i += 1
+                continue
+            j = i
+            while j < n and sp[j] > sp.max() * 0.2:
+                j += 1
+            blows.append((i * step, j * step))
+            i = j
+        table[k] = {"length_ms": round(ms), "blows_ms": [[round(x), round(y)] for x, y in blows], "contact_ms": lands}
+        for c in lands:
+            if c > ms + 1:
+                bad.append(f"{k}: the hit at {c} ms comes after the end of the clip ({ms:.0f} ms)")
+                continue
+            off = min(((x - c) if c < x else (c - y) if c > y else 0, x > c) for x, y in blows)
+            if off[0] > 25:
+                near_ = min(blows, key=lambda b: abs(sum(b) / 2 - c))
+                bad.append(f"{k}: damage at {c} ms, but the blow is seen at {near_[0]:.0f}-{near_[1]:.0f} ms ({off[0]:.0f} ms too {'early' if off[1] else 'late'})")
+            if m.get("reach"):
+                p = pts[min(n, round(c / step))]
+                far = float((p @ ahead).max())
+                table[k]["reach_seen"] = round(far, 3)
+                if abs(far - m["reach"]) > 0.25 * m["reach"]:
+                    bad.append(f"{k}: the picture reaches {far:.2f}, the game hits at {m['reach']:.2f}")
+    report["blows"] = table
+    report.setdefault("faults", {})["hit"] = bad
+    say("WARN" if bad else "ok", "hit moment", f"{len(bad)} places where picture and game disagree: " + "; ".join(bad[:6]) if bad else f"{len(hits)} blows land when they are seen to land")
+
+
 def check_clips(g, a, cam, out, size, picked):
     arms = {m.object for o in g.obs for m in o.modifiers if m.type == "ARMATURE" and m.object}
     if not arms:
@@ -780,6 +1135,10 @@ def check_clips(g, a, cam, out, size, picked):
     elif counted:
         say("ok", "weights", "every point follows a bone")
 
+    check_bones(g, arm)
+    check_hair(g, bone, names)
+    if a.stress:
+        stress(g, a, arm, cam, out, size)
     if a.clips == "none":
         return
     acts = [x for x in actions_of(arm) if re.search(a.clips or ".", x.name, re.I)]
@@ -841,8 +1200,9 @@ def check_clips(g, a, cam, out, size, picked):
 
     base = sunk(rest)
     obname = lambda k: near(rest[pt[k]].mean(0), f"{g.M[np.argmax(lab == k)]} on {bname.get(lead[k], 'no bone')}")
-    strips, shapes, faults = [], {}, {"stretch": [], "sinks": [], "balance": [], "feet": [], "floor": [], "loop": [], "arms": []}
+    strips, shapes, faults = [], {}, {"stretch": [], "sinks": [], "balance": [], "feet": [], "floor": [], "loop": [], "arms": [], "grip": []}
     hands, feet_ = limbs(arm)
+    things = held_things(g, bone, bname, a)
     movedir = os.path.join(out, "moves")
     os.makedirs(movedir, exist_ok=True)
     for x in os.listdir(movedir):
@@ -855,7 +1215,7 @@ def check_clips(g, a, cam, out, size, picked):
         f0, f1 = act.frame_range
         looped = bool(LOOPS.search(act.name))
         ts = [i / 20 for i in range(21)]
-        frames, limb = [], []
+        frames, limb, fists = [], [], []
         worst = [0, None, 0]
         deep = {}
         low = 9e9
@@ -864,6 +1224,7 @@ def check_clips(g, a, cam, out, size, picked):
             P = g.moved()
             frames.append(P)
             limb.append(limb_places(arm, hands, feet_))
+            fists.append([np.array(arm.matrix_world @ arm.pose.bones[n].head) for n in hands or ()])
             low = min(low, float(P[:, 2].min()))
             L = np.linalg.norm(P[E[:, 0]] - P[E[:, 1]], axis=1)
             k = (L > L0 * 2.2) & (L - L0 > size * 0.03)
@@ -892,6 +1253,8 @@ def check_clips(g, a, cam, out, size, picked):
         f = frozen_arms(limb, size) if RUNS.search(act.name) else None
         if f:
             faults["arms"].append((1, f"{act.name}: {f}"))
+        for d, n_, what in leaves_hand(things, frames, fists, size) if hands else ():
+            faults["grip"].append((d, f"{act.name} at {ts[n_]:.0%}: {what} slides {d / size:.0%} of the size out of the hand"))
         shapes[act.name] = np.stack(frames)
         if worst[0] > 3:
             faults["stretch"].append((worst[0], f"{act.name} at {worst[2]:.0%}: {worst[0]} edges pulled long ({worst[1]})"))
@@ -912,7 +1275,10 @@ def check_clips(g, a, cam, out, size, picked):
             d = float(np.linalg.norm(frames[0] - frames[-1] - (frames[0] - frames[-1]).mean(0), axis=1).max() / size)
             if d > 0.04:
                 faults["loop"].append((d, f"{act.name}: last picture is {d:.0%} of the size away from the first, it will jump"))
-    words = {"stretch": "skin is torn or stretched", "sinks": "a part goes into another part", "balance": "cannot stand like that", "feet": "feet slide", "floor": "goes through the floor", "loop": "loop does not close", "arms": "arms do not run"}
+    words = {"stretch": "skin is torn or stretched", "sinks": "a part goes into another part", "balance": "cannot stand like that", "feet": "feet slide", "floor": "goes through the floor", "loop": "loop does not close", "arms": "arms do not run", "grip": "the weapon leaves the hand (meant only for a throw)"}
+    if not things or not hands:
+        faults.pop("grip")
+        say("skip", "grip", "no weapon known by its name (say which with --weapon NAME)" if hands else "no bones named as hands" if things else "no weapon and no hands known by name")
     for k, v in faults.items():
         v.sort(key=lambda x: -x[0])
         report.setdefault("faults", {})[k] = [x[1] for x in v]
@@ -926,6 +1292,7 @@ def check_clips(g, a, cam, out, size, picked):
                 same.append(f"{x} = {y}")
     if same:
         say("WARN", "same moves", f"{len(same)} pairs of clips are nearly the same movement: " + ", ".join(same[:6]))
+    check_fight(g, a, arm, acts, things, bone, names, size)
     for file in strips:
         report["sheets"][f"moves/{file}"] = f"moves/{file}"
     ad.action = None
@@ -983,6 +1350,9 @@ def main():
     p.add_argument("--against", nargs="*", default=[])
     p.add_argument("--clips", default="")
     p.add_argument("--color-prop", default="", help="custom property of the materials that holds the game's colour")
+    p.add_argument("--stress", action="store_true", help="bend the skeleton to its limits and draw it")
+    p.add_argument("--moves", default="", help="json: CLIP: {contact: ms or [ms, ...], reach: length in the model's units, next: [CLIP, ...]}")
+    p.add_argument("--weapon", default="", help="names of things held in the hand; 'none' = do not look")
     p.add_argument("--max-clips", type=int, default=20)
     a = p.parse_args(argv)
 

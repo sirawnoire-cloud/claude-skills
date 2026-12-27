@@ -48,16 +48,17 @@ most of the design: from above, head, shoulders and back do the work and faces m
 - Thin things vanish at game size: draw them thicker than real (about a third more for staff heads and blades [seen]).
 
 ### 6. Skeleton
+[skeleton.md](skeleton.md): where each joint goes, creatures, hands and weapons, helpers.
 - People: use a ready skeleton with a free licence and its moves, and shift its **joints** to your body. Creatures: a handful of own bones.
 - How strongly each point follows each bone: by rule (a soft change round each joint), **not copied from the nearest skin**, which ties a
   collar to the arm [seen].
 - Hard things (armour, buckles, horns) follow **one** bone only, or they bend like rubber.
-- Test before any real move: arms straight up, arms crossed, deep bow, sitting, twist.
+- Test before any real move: arms straight up, arms crossed, deep bow, sitting, twist: `check.sh ... --stress` does it and draws them.
 
 ## Professional
 
 ### 7. Movement
-[motion.md](motion.md). Its own way of standing, walking, hitting, being hit and falling. Two sides, five moments, every clip.
+[motion.md](motion.md). Its own way of standing, walking, hitting, being hit and falling. Two sides, five moments, every clip. Anything that strikes, casts or dodges: [combat.md](combat.md) too.
 
 ### 8. Effects
 [vfx.md](vfx.md). Body first, timing second, light and sparks last. Its own picture, then the look test from four directions.

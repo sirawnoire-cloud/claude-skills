@@ -9,7 +9,7 @@ T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 B="${BLENDER:-$(command -v blender || echo /Applications/Blender.app/Contents/MacOS/Blender)}"
 "$B" -b --factory-startup --python tests/blender_craft_models.py -- "$T" >"$T/build.log" 2>&1 || { cat "$T/build.log"; exit 1; }
 n=0; bad=0
-# every case is a Blender of its own; four at a time
+# every case is a Blender of its own; six at a time
 case_() { local id=$1; shift; "$C" "$@" --out "$T/$id" >"$T/$id.out" 2>&1; echo $? >"$T/$id.rc"; }
 export -f case_; export C T
 {
@@ -38,9 +38,23 @@ runner $T/runner.glb
 steady $T/steady.glb
 pose $T/good.glb --clips none --ref $T/ref_good.png --ref-pose Walk@0
 nopose $T/good.glb --clips none --ref $T/ref_good.png --ref-pose Jump@0.5
+chain $T/chain.glb --moves $T/right.json --stress
+broken $T/broken.glb
+drop $T/drop.glb
+flip $T/flip.glb
+early $T/chain.glb --moves $T/early.json
+late $T/chain.glb --moves $T/late.json
+far $T/chain.glb --moves $T/far.json
+near $T/chain.glb --moves $T/near.json
+ghost $T/chain.glb --moves $T/ghost.json
+oneside $T/oneside.glb --clips none
+rubber $T/rubber.glb --clips none
+lid $T/lid.glb --clips none
+wig $T/wig.glb --clips none
+torn $T/stretch.glb --clips none --stress
 missing $T/none.glb
 EOF
-} | xargs -P 4 -L 1 bash -c 'case_ "$@"' _
+} | xargs -P 6 -L 1 bash -c 'case_ "$@"' _
 "$C" --measure "$T/ref_good.png" >"$T/measure.out" 2>&1; echo $? >"$T/measure.rc"
 ok() { # case, what, exit code or -, pattern that must be there (! = must not)
   n=$((n+1)); local f="$T/$1.out" good=1
@@ -78,5 +92,25 @@ ok topple "weight outside the feet" - 'WARN  balance.*Idle'
 ok steady "weight over the feet" 0 'ok +balance'
 ok pose "a moment of a clip against a picture" 0 'ok +reference: outline matches (8[5-9]|9[0-9]|100)%'
 ok nopose "a clip that does not exist is named" 2 'no clip called Jump; there are: Walk'
+ok chain "a clean chain joins" 0 'ok +joins'
+ok chain "the hit falls with the blow" 0 'ok +hit moment: 2 blows'
+ok chain "the sword stays in the hand" 0 'ok +grip'
+ok chain "extreme poses: nothing tears" 0 'ok +extreme poses: nothing tears in 5'
+ok chain "extreme poses: sheet" 0 'stress.png'
+ok chain "whole skeleton" 0 'ok +skeleton'
+ok broken "a chain that jumps" 0 'WARN  joins: 1 of 1.*Slash1 > Slash2'
+ok broken "no list of blows: said, not hidden" 0 'skip  hit moment.*NOT checked'
+ok drop "the sword leaves the hand" 0 'WARN  grip.*sword.*out of the hand'
+ok flip "a sword turned over in the fist is no fault" 0 'ok +grip'
+ok early "damage before the blow" 0 'WARN  hit moment.*too early'
+ok late "damage after the blow" 0 'WARN  hit moment.*too late'
+ok far "the game hits further than the picture" 0 'WARN  hit moment.*the game hits at 3.00'
+ok near "reach agrees" 0 'ok +hit moment'
+ok ghost "the list names a clip that is not there" 1 'FAIL  moves.*Stab'
+ok oneside "bone without a partner, second root" 0 'WARN  skeleton: 2 bones have no parent.*ear_l'
+ok rubber "hard armour on two bones" 0 'WARN  hard parts.*plate'
+ok lid "hair that stands off the head like a lid" - 'WARN  hair: 1 of 1.*off the skin'
+ok wig "hair that hugs the head" - 'ok +hair'
+ok torn "unknown bones: said, not passed" 0 'skip  extreme poses|ok +extreme poses.*not tried'
 ok missing "missing file: exit 2" 2 'COULD NOT RUN'
 echo "$((n-bad)) of $n passed"; [ $bad = 0 ]

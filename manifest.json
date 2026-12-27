@@ -2,37 +2,43 @@
   "schema": 1,
   "skills": {
     "blender-craft": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "files": [
         {
           "path": "CHANGELOG.md",
-          "sha256": "3bbdabf3ba7588b74ffdeb63c39acf972334f1d1a9efb6f87ccee143f4ca1b20",
+          "sha256": "a6a816cfea84c94394fac8c72f92f96ffaeff3a17ba4e530aa125f6bdd52e387",
           "auto": true,
-          "size": 728
+          "size": 1248
         },
         {
           "path": "SKILL.md",
-          "sha256": "fe35b57955b21ef6c9e0718ad693cbeb4283b5698da53311ac8abf46bd2f0310",
+          "sha256": "25998f3cdacb82bc72541c07826c0391fd43db8e0fdb086ce9f71044d40c17ec",
           "auto": true,
-          "size": 10301
+          "size": 11190
         },
         {
           "path": "VERSION",
-          "sha256": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8",
+          "sha256": "1e5b51cde515396a9fa762909cf8ca6584ccc564b325d2eebeea76175fe95c4d",
           "auto": true,
           "size": 6
         },
         {
           "path": "references/build.md",
-          "sha256": "001c19fc8b469569b55e9f66a2ed7565eb7673b61d3987b7311695603cbe66fd",
+          "sha256": "4ef94c91570e2bdba6cc64a982bcf4beea0ca1a1e1d2c6a0a2d23a0dff02a6e9",
           "auto": true,
-          "size": 3948
+          "size": 5433
+        },
+        {
+          "path": "references/combat.md",
+          "sha256": "5d7ed74a787bcf1cd874bbe6925d44bca3651942deeda454ddfa5b560346bdc5",
+          "auto": true,
+          "size": 7886
         },
         {
           "path": "references/ladder.md",
-          "sha256": "dbd20223f1d3a179c1ea1862138ed843edd830c65fe2393be1aa17937bb25b2e",
+          "sha256": "d09ca034a69aad7f9be9e5d84720779e7c8bc4eb7fcd97d403e4521fa1a3104b",
           "auto": true,
-          "size": 5710
+          "size": 5916
         },
         {
           "path": "references/motion.md",
@@ -42,9 +48,15 @@
         },
         {
           "path": "references/plain-words.md",
-          "sha256": "83520b8d1f39bcc7508b44af76aeb06c5c214f644e00dd9f65eeeee8a0242c5f",
+          "sha256": "f3191906937679626a7412f198d5b45dfeb73dbf7fc1bbe1609cb0993a0fa7bd",
           "auto": true,
-          "size": 7306
+          "size": 8925
+        },
+        {
+          "path": "references/skeleton.md",
+          "sha256": "c35a09ed14869fe274ee3d7e9f1455cdbf30968c0bafb3782e9e94ee0e864ff6",
+          "auto": true,
+          "size": 6373
         },
         {
           "path": "references/vfx.md",
@@ -54,9 +66,9 @@
         },
         {
           "path": "scripts/check.py",
-          "sha256": "bb9c1c61d33634c7cb0e73583b743511ac867e9b690e1867ba7a2538e63d77f3",
+          "sha256": "d0aa4c53e030ee39d53bb55307c9d5b3dcd157bc8f3a334bac65eb901fe14d3a",
           "auto": false,
-          "size": 47037
+          "size": 66423
         },
         {
           "path": "scripts/check.sh",

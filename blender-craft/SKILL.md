@@ -5,8 +5,8 @@ description: >
   step by step from first shape to professional finish, so the user does not have to send it back again and again. Turns
   plain, non-technical words into the right technical fix, and measures a model from every side before showing it. Use when
   making, fixing or reviewing any 3D model, rig, pose, animation or game VFX: "make a monster", "model a character", "the
-  arm goes through the body", "looks weird / stiff / flat / like a toy", "the hit feels weak"; Thai: "ปั้น", "โมเดล 3D",
-  "ตัวละคร", "มอนสเตอร์", "ท่าทาง", "อนิเมชั่น", "เอฟเฟค", "ดูแปลกๆ", "จมเข้าไปในตัว", "ลอยๆ", "แบนๆ", "แข็งๆ", "ไม่มีแรง".
+  arm goes through the body", "looks weird / stiff / flat / like a toy", "the hit feels weak", "attack combo", "the hair floats"; Thai: "ปั้น", "โมเดล 3D",
+  "ตัวละคร", "มอนสเตอร์", "ท่าทาง", "อนิเมชั่น", "เอฟเฟค", "ดูแปลกๆ", "จมเข้าไปในตัว", "ลอยๆ", "แบนๆ", "แข็งๆ", "ไม่มีแรง", "กระดูก", "ท่าตี", "คอมโบ", "ผมลอย".
   NOT for web UI (ui-craft), charts (dataviz) or 2D-only pictures.
 ---
 
@@ -40,8 +40,8 @@ Ten rungs, basic to master. Details, and what "good" is on each rung: [reference
 | 3 | **Big shapes** only, grey | **user look 1**: the black shape says what it is, from 8 sides |
 | 4 | **Medium shapes**: every part made of real pieces | no part is one plain tube; the back is designed too |
 | 5 | **Colour and small detail** | it reads at game size; calm areas are left calm |
-| 6 | **Skeleton** | nothing tears or sinks in the extreme poses |
-| 7 | **Movement** | each key pose passed beside a real picture; every clip seen from two sides |
+| 6 | **Skeleton** | nothing tears or sinks in the extreme poses (`--stress`) |
+| 7 | **Movement** | each key pose passed beside a real picture; every clip seen from two sides; blows land when the game says |
 | 8 | **Effects** | the hit is felt with the sound off, and the skill's name can be guessed from its picture |
 | 9 | **In the real game** | seen there at normal size, beside its neighbours |
 | 10 | **Master's pass** | every item of the brief and every past fault ticked, one by one |
@@ -61,7 +61,8 @@ Rules of the ladder:
   one still gets its own shape and its own moves; never paste one's moves on another.
 
 Fill `templates/brief.md` at rung 1 and keep it beside the model's build script. How to build the shapes, and Blender's traps:
-[references/build.md](references/build.md). Movement: [references/motion.md](references/motion.md). Effects: [references/vfx.md](references/vfx.md).
+[references/build.md](references/build.md). Skeleton: [references/skeleton.md](references/skeleton.md).
+Movement: [references/motion.md](references/motion.md). Attacks, chains, skills, dodges: [references/combat.md](references/combat.md) as well. Effects: [references/vfx.md](references/vfx.md).
 
 ## The gate: measure, then look
 
@@ -73,9 +74,12 @@ After rungs 3, 4, 5, 6 and 7, and before the user sees anything:
 #   --ref picture.png     is it the shape of the approved picture?        --prev old.glb   old over new, same angles
 #   --ref-pose Shoot@0.4  with --ref: compare this moment of a clip with a picture of the real pose (--ref-yaw 90 = from its left)
 #   --against other.glb   can the two be told apart as black shapes?      --clips 'Run|Attack'   only these moves
+#   --stress  bends the skeleton to its limits (rung 6)    --moves moves.json  does the damage fall when the weapon lands? do moves join? (combat.md)
 #   --floating-ok halo    parts that are meant to float    --hover  it flies    --color-prop NAME  colours kept in a custom property
 ~/.claude/skills/blender-craft/scripts/check.sh --measure picture.png     # rung 2: widths by height, and colours
 ```
+
+"unrecognized arguments"? The script is older than this page (pages update themselves, scripts do not): tell the user, run the skill's installer again.
 
 It opens the model in a Blender without a window, never saves it, and leaves an open Blender alone. If Blender is missing it says so:
 then report the model as **not checked**, never as fine.
@@ -117,6 +121,8 @@ if it is special to the project), then fix the model.
 - **Research that stays text.** Reading ten pages and then inventing the angles gives an odd pose. Start from recorded motion, look at real pictures, write the pose card,
   and lay your pose beside the picture (`--ref-pose`); see [references/motion.md](references/motion.md).
 - **Legs from life, arms from fantasy.** A real run with both hands nailed in the air. Holding at rest, on guard and on the run are three different poses: motion.md, "Holding things".
+- **A move without its rule.** Numbers of a fight (when it hits, how far, what may cut in) come from the game's own document and data, never from the clip. Damage and balance are not this skill's work.
+- **Hair like a lid.** Built on a bigger egg than the skull: build.md, "Hair".
 - **Only the front.** Flat backs, armour that is armour from one side only.
 - **Thumbnails.** A fault you cannot see at 200 pixels fills the user's screen.
 - **Paint instead of parts: forbidden.** The tempting shortcut is to colour the front of the body and call it a shirt. Every garment, plate, belt,

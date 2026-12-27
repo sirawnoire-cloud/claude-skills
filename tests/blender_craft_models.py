@@ -139,3 +139,70 @@ def runner(name, swing):  # two hands, two feet; the feet always run
 
 
 runner("wings", 0.01); runner("runner", 0.25)
+
+
+def fighter(name, clips, sword_on="hand_r", extra=None):  # a stick person with a whole skeleton; a clip moves the arm bones, or lets the sword go
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    J = {"root": ((0, 0, 0), None), "spine": ((0, 0, 0.9), "root"), "chest": ((0, 0, 1.15), "spine")}
+    for s, k in (("l", 1), ("r", -1)):
+        J |= {f"upperarm_{s}": ((k * 0.25, 0, 1.4), "chest"), f"lowerarm_{s}": ((k * 0.5, 0, 1.4), f"upperarm_{s}"), f"hand_{s}": ((k * 0.75, 0, 1.4), f"lowerarm_{s}"),
+              f"thigh_{s}": ((k * 0.12, 0, 0.85), "root"), f"calf_{s}": ((k * 0.12, 0, 0.45), f"thigh_{s}"), f"foot_{s}": ((k * 0.12, 0, 0.08), f"calf_{s}")}
+    J["sword"] = ((-0.8, 0, 1.4), sword_on)
+    if extra: J |= extra
+    obs = [ball("trunk", (0, 0, 1.15), (0.22, 0.15, 0.35), bone="chest")]
+    for s, k in (("l", 1), ("r", -1)):
+        for b, x in (("upperarm", 0.37), ("lowerarm", 0.62), ("hand", 0.8)):
+            obs.append(ball(f"{b}{s}", (k * x, 0, 1.4), (0.21 if b != "hand" else 0.1, 0.07, 0.07), bone=f"{b}_{s}"))
+        for b, z in (("thigh", 0.65), ("calf", 0.27), ("foot", 0.06)):
+            obs.append(ball(f"{b}{s}", (k * 0.12, 0, z), (0.08, 0.08, 0.22 if b != "foot" else 0.06), bone=f"{b}_{s}"))
+    obs.append(ball("sword", (-0.8, 0, 1.72), (0.03, 0.06, 0.42), (0.7, 0.7, 0.8), "sword"))
+    r = bpy.data.objects.new("rig", bpy.data.armatures.new("rig")); bpy.context.scene.collection.objects.link(r)
+    bpy.context.view_layer.objects.active = r
+    bpy.ops.object.mode_set(mode="EDIT")
+    for n, (p, up) in J.items():
+        e = r.data.edit_bones.new(n); e.head, e.tail = p, (p[0], p[1], p[2] + 0.08)
+        if up: e.parent = r.data.edit_bones[up]
+    bpy.ops.object.mode_set(mode="OBJECT")
+    for o in obs:
+        o.parent = r; o.modifiers.new("rig", "ARMATURE").object = r
+    r.animation_data_create()
+    for clip, keys in clips.items():  # bone: {frame: (turn about the bone's x, slide along its y)}; 24 frames a second
+        act = r.animation_data.action = bpy.data.actions.new(clip)
+        for pb in r.pose.bones: pb.matrix_basis = Matrix()
+        for bone, k in keys.items():
+            pb = r.pose.bones[bone]; pb.rotation_mode = "XYZ"
+            for f, (turn, slide) in k.items():
+                pb.rotation_euler, pb.location = (turn, 0, 0), (0, slide, 0)
+                pb.keyframe_insert("rotation_euler", frame=f); pb.keyframe_insert("location", frame=f)
+        t = r.animation_data.nla_tracks.new(); t.name = clip; t.strips.new(clip, 1, act)
+    r.animation_data.action = None
+    for pb in r.pose.bones: pb.matrix_basis = Matrix()
+    save(name)
+
+
+# the blow falls between frames 8 and 11 = 292-417 ms
+CUT = {"hand_r": {1: (0, 0), 8: (-0.4, 0), 11: (1.6, 0), 24: (1.6, 0)}}
+BACK = {"hand_r": {1: (1.6, 0), 8: (2.0, 0), 11: (0, 0), 24: (0, 0)}}
+fighter("chain", {"Slash1": CUT, "Slash2": BACK})
+fighter("broken", {"Slash1": CUT, "Slash2": {"upperarm_r": {1: (0, 0.5), 8: (0, 0.5), 11: (1.6, 0), 24: (0, 0)}}})
+fighter("drop", {"Slash1": {**CUT, "sword": {1: (0, 0), 8: (0, 0), 14: (0, 0.7), 24: (0, 0)}}})
+fighter("flip", {"Slash1": {**CUT, "sword": {1: (0, 0), 12: (3.1, 0), 24: (0, 0)}}})
+fighter("oneside", {}, extra={"ear_l": ((0.1, 0, 1.6), "chest"), "lost": ((1, 0, 0), None)})
+import json
+for n, m in {"right": {"Slash1": {"contact": 380, "next": ["Slash2"]}, "Slash2": {"contact": [380]}}, "early": {"Slash1": {"contact": 100}}, "late": {"Slash1": {"contact": 800}},
+             "far": {"Slash1": {"contact": 400, "reach": 3.0}}, "near": {"Slash1": {"contact": 416, "reach": 0.8}}, "ghost": {"Stab": {"contact": 100}}}.items():
+    json.dump(m, open(os.path.join(out, n + ".json"), "w"))
+# hard armour shared between two bones
+obs = body(); p = ball("plate", (0.4, 0, 0.7), (0.2, 0.2, 0.2), (0.6, 0.6, 0.7), "body")
+p.vertex_groups.new(name="arm").add(range(len(p.data.vertices)), 1, "REPLACE"); rig(obs + [p], WALK); save("rubber")
+
+for n, r_, z in (("lid", 0.42, 1.28), ("wig", 0.31, 1.22)):  # hair on a bigger egg than the head; hair that hugs it
+    obs = body(); h = ball("face", (0, 0, 1.2), 0.3, (0.8, 0.6, 0.5), "head"); w = ball("hair", (0, 0.02, z), r_, (0.3, 0.1, 0.05), "head")
+    bpy.context.view_layer.objects.active = w
+    import bmesh
+    bm = bmesh.new(); bm.from_mesh(w.data); bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, 1.25), plane_no=(0, 0, 1), clear_inner=True); bm.to_mesh(w.data); bm.free()
+    rig(obs + [h, w], WALK)
+    r = bpy.data.objects["rig"]; bpy.context.view_layer.objects.active = r
+    bpy.ops.object.mode_set(mode="EDIT")
+    e = r.data.edit_bones.new("head"); e.head, e.tail, e.parent = (0, 0, 1), (0, 0, 1.4), r.data.edit_bones["body"]
+    bpy.ops.object.mode_set(mode="OBJECT"); save(n)

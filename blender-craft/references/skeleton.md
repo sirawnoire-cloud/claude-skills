@@ -42,6 +42,7 @@ The bones that make a figure move. [seen] = learned on a real project, [craft] =
 - Decide **one** owner of that movement: baked into the clip, or computed by the game. Both at once doubles it.
 - Computed chains need simple bodies to bump against (thigh, back) and must be calmed when the figure is moved in one jump.
 - Small loose parts need no chain: one bone, late by two pictures.
+- **Tips blow while the middle and top stand still** = the movement starts too low. The whole loose mass leans with the wind, a little near the root and most at the tips, parted into strands; clear of the back on a run, one overshoot on stopping, pressed down by a pack or quiver. Judge it on a **clip of a run**: a still can never show it [seen].
 - **Long hair is two layers** [seen]. Root the loose one high and deep under the upper one. Rooted at the rim it crumples in a deep bow; high but too far out it swallows the tips above it.
 - **Two cloths that cross** [seen]: the pinned rows cannot move, so near the pin the other cloth gives way by the whole distance, not by a share.
 - **What cloth bumps against is the body with its clothes on** [seen]. A cape tested against bare skin sinks into the coat. Long hair lies on a cape but under a backpack: what it bumps against may depend on what is worn.

@@ -2,31 +2,31 @@
   "schema": 1,
   "skills": {
     "blender-craft": {
-      "version": "1.2.1",
+      "version": "1.2.2",
       "files": [
         {
           "path": "CHANGELOG.md",
-          "sha256": "611873f94828f46f73608a6a157b925f660161ec2f7e11338dd5cca44c9d409b",
+          "sha256": "28803e7000520e93a35c63fae0d60f5f8aa8b114463acdf4e3590e8fdc1663fa",
           "auto": true,
-          "size": 1698
+          "size": 1968
         },
         {
           "path": "SKILL.md",
-          "sha256": "bc060fc14bef7a9da677aa9897422c5efa6004d96aa108c46f088126b4cd652d",
+          "sha256": "53701ab36bb8aa6785d9389232f7c681bd9f4d8bdb3615b90c558feb749a58c0",
           "auto": true,
-          "size": 11131
+          "size": 11312
         },
         {
           "path": "VERSION",
-          "sha256": "6cf4e084b47f33c9b02ef79279d157833868f8f70514169a768be353ee328fea",
+          "sha256": "c62a5cc61ac4525935753f5ec284c0a052a4b1da4b3a3580dce2b7d77a2154ae",
           "auto": true,
           "size": 6
         },
         {
           "path": "references/build.md",
-          "sha256": "66ee60a58b2be19e63a5437335448a96207a5ce391202fe490e221af61758ea2",
+          "sha256": "74ff7b78455eec01a7bc9034d7bbf3833f6600b98d2eb62c1692614fd6eb6fe2",
           "auto": true,
-          "size": 8667
+          "size": 9906
         },
         {
           "path": "references/combat.md",
@@ -48,15 +48,15 @@
         },
         {
           "path": "references/plain-words.md",
-          "sha256": "b0a295f45d39442d4b59d208528eb7d793140970d31207ec1f686948d34c7cea",
+          "sha256": "ce1b314b8cfe3e1c660648b169b88e0a7af4ece092dc144954eb27a357a3b6ca",
           "auto": true,
-          "size": 8959
+          "size": 9312
         },
         {
           "path": "references/skeleton.md",
-          "sha256": "0ce7effa606067c2724bd19b5bdc7203d7767e5da868e0a0232c6f43ce49f28b",
+          "sha256": "fcadb959022fc87b75e3ee363e214522d37fcccd1315d9975743a73d91b7d557",
           "auto": true,
-          "size": 7213
+          "size": 7561
         },
         {
           "path": "references/vfx.md",

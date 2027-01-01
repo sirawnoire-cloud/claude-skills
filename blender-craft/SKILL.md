@@ -111,9 +111,9 @@ if it is special to the project), then fix the model.
 2. For each: translate (plain-words.md) → the cause → the rung. Same symptom twice means the first cause was wrong: look for another, do not
    turn the same screw further.
 3. Fix all in one batch, gate, show again. What was accepted is **locked**: it must look the same in the before-after sheet.
-4. **Second refusal of the same part:** stop patching. Rebuild that part from rung 2 with a new picture, or offer to cut it. Say plainly
+4. **Second refusal of the same part:** stop patching. Rebuild that part from rung 2 with a new picture, start from a real finished one with a fitting licence (build.md, "Things from others"), or offer to cut it. Say plainly
    which you advise.
-5. A lesson that would help any project belongs in this skill: tell the user, and offer to add it (they publish it, every machine gets it).
+5. A lesson that would help any project belongs in this skill: tell the user **at the end of that piece of work, before the next one starts**, never "when there is time", and offer to add it (they publish it, every machine gets it).
 
 ## The wrong turns this work invites
 

@@ -30,6 +30,10 @@ The usual fault is a **lid**: hair built on its own, bigger egg. The head looks 
 - **Where it sits** [craft], chin = 0, top of the skull = 1: hairline about 0.8, fringe down to the brow, temples closed in front of the ear, nape down to the ear's lower edge. A high bare forehead is what makes a head long. Measure the approved picture first.
 - Volume above the skull [craft]: about 10-15 % of the head's height, single tufts more. Want more volume? Go **wider and lower**, not higher.
 - **Judge the whole outline before single locks** [seen]: crown low, back sloping down, nape filled to the neck. A nape cut away under a wide back makes an egg that leans. Look from behind at an angle too (about 140, 220, 250 degrees), first without headwear.
+  Aslant from behind **at the height of the game's camera** shows a tall tube when front and side still look fine.
+- **A piece of its own, fitted over a finished bald head** [seen]. Order of the whole figure: bare bald body, face, hair, outfit, posture, each right alone before joining. Faults of skull and jaw hide under hair.
+- **Judge it on the head, not as a wig**: does it touch all round, is the fit even left and right (the style may be uneven, the fit may not), does bare scalp show from above, where the player looks [seen]?
+- Shaved sides on a small cute head read as missing hair [seen once, by eye].
 - **Build one low dome whose rim splits into closed points** [seen]. Separate leaves laid over a cap read as a lid.
 - **One mass from front to back.** Sideburns and nape continue the same surface: a painted patch below a raised cap shows as a step. A headband hides it only until it is taken off, so check without band and hat.
   Long locks at the back that reach the neck cover the step [seen].
@@ -38,7 +42,7 @@ The usual fault is a **lid**: hair built on its own, bigger egg. The head looks 
 - Tied hair starts at the hairline, never half way up the head [seen].
 - **Several styles: one building method, each with its own numbers** [seen]. Once one style is accepted, redo all the others the same way.
 - **Does the game scale a model by its highest point?** Then a taller hairstyle shrinks the whole figure. Scale by a fixed height (skull, or a bone) and put a test on the scale [seen].
-- Long hair may leave the head below the ear, never at the temple.
+- Long hair may leave the head below the ear, never at the temple. How it moves: skeleton.md, "Loose parts".
 - **Hair changed? Everything that sits on it changed too.** Refit hats, helmets and bands to the new crown; try a ring-shaped one (a crown) first, it shows a wrong fit at once [seen]. Poses with a raised arm
   (drawing a bow) may now touch the hair: look first, then move the pose a little; never loosen the check.
 - The check says "hair ... like a lid" and how far each edge stands off. Then look at each style alone: front, side, back, game camera.
@@ -51,6 +55,8 @@ The usual fault is a **lid**: hair built on its own, bigger egg. The head looks 
 4. Woven signs and patterns of a fixed size spill off the narrower body: scale them by the cloth's own width.
 5. The project's own limits (arm from trunk, hand from hip) were written for the thicker body: scale them by limb thickness, or the slim one fails falsely. This is measuring right, not loosening a check.
 6. Look at **every outfit with the longest hair, from behind, at rest and running**: that is where things come through.
+
+**Changed proportions change the whole cast** [seen]. A rounder head or longer legs moves everything that hangs on them. List it **before** starting: step length for every weapon (or feet slide), poles and hammers that rest on the ground, grips, hats, face pictures, hair through hats, the other people of the world. Measure each again after.
 
 **Chin** [seen]: a flat underside or a wide jaw reads as "odd" long before anybody can say why. The jaw line rises to the ear, the cheeks run like an egg to a small chin, a soft shade sits under it.
 
@@ -70,3 +76,5 @@ The usual fault is a **lid**: hair built on its own, bigger egg. The head looks 
 ## Things from others
 Only with a licence that allows the project's use (CC0, CC-BY with credit). Open the licence page yourself, write source and licence down before it enters the project. "Free" is not a
 licence. Then recolour and rebuild its outline, so it belongs to the family.
+
+**An invented shape refused twice (hair above all): start from a real finished one** whose licence allows it, refit it to your own head piece by piece, and keep body, face and clothes yours. That ended round after round of refusals [seen].

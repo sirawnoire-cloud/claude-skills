@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.2
+- Hair as a piece of its own over a finished bald head, judged on the head and from above; hair that blows only at the tips; a real finished shape after two refusals; what hangs on a change of proportion; lessons are passed on at the end of each piece of work
+
 ## 1.2.1
 - Lessons from finished work: hats after a change of hair, black shapes for great attacks, limits for pulsing parts, spikes, staves instead of slabs, lights placed along the facing, preview rooms that lose particles
 - Hair judged by its whole outline and built as one dome; families of hairstyles; long hair in two layers, crossing cloths, cloth in random wind; a second body (a woman beside a man) sharing one wardrobe; chins; empty hands

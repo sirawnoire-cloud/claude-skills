@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1
+- Lessons from finished work: hats after a change of hair, black shapes for great attacks, limits for pulsing parts, spikes, staves instead of slabs, lights placed along the facing, preview rooms that lose particles
+- Hair judged by its whole outline and built as one dome; families of hairstyles; long hair in two layers, crossing cloths, cloth in random wind; a second body (a woman beside a man) sharing one wardrobe; chins; empty hands
+
 ## 1.2.0
 - New: `references/skeleton.md` (joints, sharing of skin, hands and weapons, loose parts, creatures) and `references/combat.md` (parts of a blow, chains, cutting in, striking while moving, being hit, from a skill's rule to its move)
 - `check.sh --stress` bends the skeleton to its limits and draws it; `--moves` compares hit moment, reach and joins with the game's numbers; weapon sliding out of the hand; faults of the skeleton; metal that bends; hair that stands off the head like a lid

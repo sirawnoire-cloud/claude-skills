@@ -10,7 +10,7 @@ for the number.
 |---|---|---|---|
 | "ดูแปลกๆ" / looks weird | proportion or pose, rarely detail | `--ref` overlay, the black shape | the largest red or blue patch first |
 | "หัวกลมดิ๊ก", "เหมือนเด็กหัดทำ" | plain ball, features too high | front and side at eye level | rings with cheeks and chin, flatter front, eyes lower |
-| "ผมเหมือนกะลา / ก้อนลอยๆ" | hair is one shell or loose lumps | back and top | locks from one crown point over a cap, big ones first, uneven |
+| "ผมเหมือนกะลา / ก้อนลอยๆ" | hair is one shell or loose lumps | back and top | one low dome from one crown point, its rim split into closed, uneven points: "Hair" in build.md |
 | "หัวสูง", "ผมลอย", "ผมเหมือนฝาครอบ" | hair stands on a bigger egg than the skull; hairline too high | "hair" (edge off the skin); each style front, side, back, without band or hat | grow it from the skin, thin at the edge, hairline and fringe lower, wider not higher: "Hair" in build.md. Look at **all** styles |
 | "ผอม / อกใหญ่ / เอวหาย" | widths do not follow the picture | `--measure` against the model | set the width at that height |
 | "แบนๆ" (back or side) | nothing was designed there | `turn.png` back row; "plain back" | a big shape, folds, a seam |

@@ -19,6 +19,7 @@
 - **Fur, bark, scales, feathers**: rows of separate leaves on the body, larger to smaller, the face left calm.
 - **Monsters**: one main idea; uneven teeth; dark sockets with one glow colour; cracks where light leaks. Rarer = bigger and one more shape, not
   another colour.
+- **Plates and slabs that stand round a body**: egg-shaped ones read as stones. Split them into staves with torn ends of different heights and they read as bark or wood [seen].
 - **Buildings and props**: soften every edge that meets light; lean and crack a little; care most for roofs and tops, the camera sees those. Sets on a grid with the
   origin at the middle of the footprint; test that they join in a loop.
 - **Weapons**: thicker and shorter than real, show the flat side, the grip as thick as the closed hand, origin **in the grip**.
@@ -28,11 +29,30 @@ The usual fault is a **lid**: hair built on its own, bigger egg. The head looks 
 - **Grow it from the skull.** Every root lies on the skin (cast a ray to it); thickness is added outward from there. Thin at the edge (hairline, temples, nape: 0-3 % of the head's width), thickest at the crown and the back.
 - **Where it sits** [craft], chin = 0, top of the skull = 1: hairline about 0.8, fringe down to the brow, temples closed in front of the ear, nape down to the ear's lower edge. A high bare forehead is what makes a head long. Measure the approved picture first.
 - Volume above the skull [craft]: about 10-15 % of the head's height, single tufts more. Want more volume? Go **wider and lower**, not higher.
+- **Judge the whole outline before single locks** [seen]: crown low, back sloping down, nape filled to the neck. A nape cut away under a wide back makes an egg that leans. Look from behind at an angle too (about 140, 220, 250 degrees), first without headwear.
+- **Build one low dome whose rim splits into closed points** [seen]. Separate leaves laid over a cap read as a lid.
 - **One mass from front to back.** Sideburns and nape continue the same surface: a painted patch below a raised cap shows as a step. A headband hides it only until it is taken off, so check without band and hat.
+  Long locks at the back that reach the neck cover the step [seen].
 - Locks overlap at least a third at the root and spread only toward the points; no skin or dark hole between them from the side or from the game's camera.
-- One parting or one crown from which all locks flow; 7-12 big locks, few small.
+- One parting or one crown from which all locks flow; 7-12 big locks, few small. Dark lines between locks fade out before the crown, or the head is a pumpkin [seen].
+- Tied hair starts at the hairline, never half way up the head [seen].
+- **Several styles: one building method, each with its own numbers** [seen]. Once one style is accepted, redo all the others the same way.
+- **Does the game scale a model by its highest point?** Then a taller hairstyle shrinks the whole figure. Scale by a fixed height (skull, or a bone) and put a test on the scale [seen].
 - Long hair may leave the head below the ear, never at the temple.
+- **Hair changed? Everything that sits on it changed too.** Refit hats, helmets and bands to the new crown; try a ring-shaped one (a crown) first, it shows a wrong fit at once [seen]. Poses with a raised arm
+  (drawing a bow) may now touch the hair: look first, then move the pose a little; never loosen the check.
 - The check says "hair ... like a lid" and how far each edge stands off. Then look at each style alone: front, side, back, game camera.
+  It is a reason to look, not a verdict: good styles whose closed points stand out over a filled nape measured 6-10 % and were reported too, and a topknot counts as height [seen]. A lid shows a dark gap or bare skin under the edge; a good overhang shows hair there.
+
+## A second body (a woman beside a man) with one wardrobe [seen]
+1. **A second bare body, never the first one squeezed.** The dressed man made narrower was refused at once: "still looks like a man". Model her bald and bare from a table of widths by height, on the same joints, and get **that** accepted alone. Then head, hair, clothes, stance.
+2. **Clothes are made once.** With both bare bodies measured, move each garment point by the ratio of the two bodies at that height (radius and centre of the limb or trunk it belongs to); take bone weights from the point before the move. Only details are then left for the hand. Hands' grips and weapons stay as they are.
+3. Careful differences are invisible. What read on one small, big-headed hero, as a share of the man's: waist 0.77, shoulders 0.80, arms 0.75, legs 0.80; eyes 1.2 times as large with lashes, thin level brows. A start to tune at game size, not a rule.
+4. Woven signs and patterns of a fixed size spill off the narrower body: scale them by the cloth's own width.
+5. The project's own limits (arm from trunk, hand from hip) were written for the thicker body: scale them by limb thickness, or the slim one fails falsely. This is measuring right, not loosening a check.
+6. Look at **every outfit with the longest hair, from behind, at rest and running**: that is where things come through.
+
+**Chin** [seen]: a flat underside or a wide jaw reads as "odd" long before anybody can say why. The jaw line rises to the ear, the cheeks run like an egg to a small chin, a soft shade sits under it.
 
 ## Blender's traps
 - `apply` rotation and scale before joining to a skeleton or exporting. A negative scale turns faces inside out in the game.

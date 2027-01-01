@@ -68,6 +68,7 @@ A fall about 1 s.
 - Jaw, lid, chest that bites: at the widest moment both the eye and the teeth must be seen **by the game camera**; from above, an open lid hides its own inside. The snap itself
   is a few pictures long: let it lunge, and hold the shut pose.
 - No real picture exists (a slime, a walking chest)? Take the nearest real thing for each part (a dog's bite, a sack that lands), write its card, and judge the black shape of each key pose.
+- A part that pulses (heart, glowing sack): up to about 1.4 times its size; above that it looks pasted on [seen].
 - It fights with what it has: horns push, tails sweep, a slime engulfs.
 
 ## Holding things
@@ -91,10 +92,12 @@ A fall about 1 s.
 - **Which way the blade leaves the fist** is the first thing to decide, before any arm angle: out by the thumb (cuts, points) or out by the little finger (turned over; lies along the
   forearm, reads as "thief", quiet on a run). Change it by turning the weapon in the hand, not by bending the wrist.
 - Both points up and out while standing means "threat", not "at ease".
+- **Empty hands at ease are open hands** hanging at the sides; fists up belong to a fight. Laying the weapon down while standing opens the hands too [seen].
 - A knife longer than the forearm reads as a sword, and nothing in the pose will make it look like a thief's knife. That is rung 3, not rung 7.
 - Look at it from the side and from behind too: a hold that is clear from the front can put the blade through the thigh.
 - Weight goes to the ground, a shoulder or a belt; never into a bent arm for minutes. Big sword on the shoulder; two-hand weapons keep both hands on the run.
 - The hand closes round the grip and the wrist stays believable (under about 75 degrees).
 - **Arms that cross**: turn the chest first, then the elbow outward, then let the second hand go after the blow. Pulling the wrists apart comes last.
 - Short thick (chibi) arms: hold things further from the body than a real person would, or they sink.
+- **Another body, same clips**: lower shoulders make a downward blow bite deeper into the ground. Correct the angle of the blade, not the height of the hand, which the arm may not reach [seen].
 - Show the flat of a blade to the camera; edge-on it is a line.

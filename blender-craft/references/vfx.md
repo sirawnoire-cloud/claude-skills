@@ -42,6 +42,9 @@ meant (ice stays because it holds him). **It cannot see ugly**: open every `fx-*
   the game's own data, so a new skill is checked without anybody remembering it: every skill, plain attack, monster move, heal, level-up, death. Do not write into a folder a running game watches.
 - Exit 0 nothing or warnings, 1 FAIL, 2 could not run. "Could not run" is never "fine".
 
+- **Does the room show what the game shows?** If it steps time faster than it draws, changes to particles between two pictures can be lost and effects look weaker than they are [seen]. Draw after every step, or let the
+  changes add up until the next picture; compare one effect with the real game before judging any.
+
 Work in the project's own effects room and with its own drawing code when it has them; no new library for a look.
 
 ## Basic to master
@@ -60,6 +63,8 @@ Work in the project's own effects room and with its own drawing code when it has
 - Brightness order: effects, then figures, then things to use, then ground. Nothing that lasts may be bright.
 - Fix a meaning for each colour (friend, foe, heal, poison) and keep it.
 - The trail lies in the plane of the arm. A blow seen edge-on still needs some width.
+- A light or spark "on the chest" is placed along the way the figure **faces**, not by a fixed offset: turned sideways it would sit behind the body. Look from all four directions [seen].
+- Out of the ground: solid spikes that shoot up, overshoot and sink read far better than sprays of leaves or sparks [seen].
 - What flies has its head where it is and its tail behind it, never past the shooter.
 - No fast full-screen flashing (more than three a second is a danger to some people); offer a calm mode.
 - Speed: few draws, a fixed number of particles that overwrite the oldest, short lives.

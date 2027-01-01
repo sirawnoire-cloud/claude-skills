@@ -65,6 +65,7 @@ Times: table in motion.md. A strong move costs a long ready **or** a long return
 
 ## Foes
 - Its warning is a **pose**, not only a mark on the ground, and a different one for each attack, so the player learns it.
+- **Every great attack its own black shape**: an arm sunk in the ground, shut like a ball, spread wide, a leg lifted. Names and colours do not replace that [seen].
 - The longer the ready, the stronger the blow. A lie (it waits, then strikes) only for bosses, and at most one.
 - After a big attack an honest opening: bent, stuck weapon, panting.
 - In a crowd, no two begin in the same picture.

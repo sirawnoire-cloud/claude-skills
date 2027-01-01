@@ -63,6 +63,23 @@ for the number.
 | "ไม่เข้ากับท่า", "แปะๆ" | wrong plane or starts before the arm | follow the weapon's real path, start at contact |
 | "ไม่รู้ใครตีใคร" | flash at the attacker | the shape goes with the attacker, the flash on the one hit |
 
+## Places and things
+
+| They say | It usually means | Look at | Fix |
+|---|---|---|---|
+| "โล่งๆ", "เหงา" | nothing to see within a screen, nobody there | "empty", "landmarks" | groups at the edges, a landmark, people with something to do |
+| "รก", "มั่วไปหมด" (a place) | small things spread evenly, also on the way | the way in grey | clear the way, gather things at walls in groups |
+| "หลงทาง", "ไม่รู้ไปไหน" | no landmark, all ways equally wide and bright | `map.png`, the view from the entrance | one big sign, widest and lightest way = the right one |
+| "มองไม่เห็นตัวเอง" | something tall stands nearer to the camera | "hides the hero" | tall things to the far side, or fade them |
+| "ซ้ำๆ", "เหมือนก๊อปวาง" | twins side by side, or even rows | "repeats", "even rows" | 3 shapes, turn, scale, groups with gaps |
+| "บ้าน/ต้นไม้ลอย" | its foot misses the ground on a slope | "floating" | sink it a little, roots or a footing |
+| "เดินทะลุ" / "เดินติดตรงที่โล่ง" | the picture and the rule disagree about what is solid | "in the way" | change one of them, here and everywhere |
+| "เหมือนของเล่นวางบนโต๊ะ" (a place) | clean border between thing and ground, one light missing | close-up of the foot | dirt and grass at the foot, same shadow, wear |
+| "ไอเทมไม่รู้คืออะไร" | fine only when large | `--px 32`, black | exaggerate its one sign, fewer parts |
+| "ของหายากดูไม่หายาก" | only the colour differs | black shapes side by side | a part or an outline of its own |
+| "หมวก/เกราะไม่เข้ากับตัว" | judged alone, not on the body | on every body and hair, from behind | items.md, "Armour, clothes, hats" |
+| "มอนเหมือนกันหมด" | one body in other colours | `--against` | another base body, another stance |
+
 ## Words that carry a wish
 
 "เอาให้มันว้าว / เท่กว่านี้": one bolder idea and a stronger black shape, not more parts. "เรียบๆ / มินิมอล": fewer pieces, better proportions. "เหมือนเกม X":

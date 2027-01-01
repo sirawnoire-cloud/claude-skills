@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0
+- "The law of building" in SKILL.md: one order for people, monsters, items and places
+- New: `references/monsters.md`, `references/items.md`, `references/place.md`, and words for places and things in plain-words.md
+- New: `scripts/scene.sh` checks a whole place from the game's own map data or from a .glb scene (ways, narrow gaps, floating, buried, in the way, hidden hero, twins, even rows, empty screens, landmarks, doors, edges) and draws it from above
+
 ## 1.2.2
 - Hair as a piece of its own over a finished bald head, judged on the head and from above; hair that blows only at the tips; a real finished shape after two refusals; what hangs on a change of proportion; lessons are passed on at the end of each piece of work
 

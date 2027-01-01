@@ -1,5 +1,7 @@
 # Building the shapes
 
+Monsters: [monsters.md](monsters.md). Weapons, hats, loot, props: [items.md](items.md). Maps and towns: [place.md](place.md). This page holds what they share, and people.
+
 ## Work so that a change is cheap
 - **Every model is a script** (`blender -b --python build_x.py -- --out x.glb`), numbers at the top, built in seconds. A refused chin is then one
   number, not a new sculpture. Use live tools (Blender MCP) to try things; put what worked into the script.
@@ -11,7 +13,7 @@
 - **Body and limbs**: rings joined to a tube, oval and slightly squared, with separate front and back depth. At a joint, three rings close together.
 - **Head**: rings too. Smooth its shading like an egg, so cheeks and chin throw no blotches.
 - **Face at game size**: a picture laid on from the front reads better than modelled eyes. One per state: calm, blink, attack, hurt.
-- **Hair**: a cap, then a lower ring of wide locks, an upper ring of shorter ones, tufts on top; each lock a leaf that ends in a point. See "Hair" below.
+- **Hair**: one low dome whose rim splits into points, a piece of its own. See "Hair" below.
 - **Layers**: every layer has its own radius at every height, thickness counted. Measure against **everything** under it, not only skin.
   A shape that follows a round shoulder needs a row every 10-15 degrees, or it cuts straight through.
 - **Straps and buckles**: lay them on the surface below (cast a ray), do not guess the radius.

@@ -1,12 +1,12 @@
 ---
 name: blender-craft
 description: >
-  Make 3D for games in Blender (characters, monsters, NPCs, weapons, props, buildings), move it and give it effects,
-  step by step from first shape to professional finish. Turns
-  plain, non-technical words into the right technical fix, and measures a model from every side before showing it. Use when
-  making, fixing or reviewing any 3D model, rig, pose, animation or game VFX: "make a monster", "model a character", "the
-  arm goes through the body", "looks weird / stiff / flat / like a toy", "the hit feels weak", "attack combo", "the hair floats"; Thai: "ปั้น", "โมเดล 3D",
-  "ตัวละคร", "มอนสเตอร์", "ท่าทาง", "อนิเมชั่น", "เอฟเฟค", "ดูแปลกๆ", "จมเข้าไปในตัว", "ลอยๆ", "แบนๆ", "แข็งๆ", "ไม่มีแรง", "กระดูก", "ท่าตี", "คอมโบ", "ผมลอย".
+  Make 3D for games in Blender (characters, monsters, NPCs, weapons, items, props, buildings, maps), move it and give it
+  effects, step by step from first shape to professional finish. Turns plain words into the right technical fix, and
+  measures a model or a whole map before showing it. Use when making, fixing or reviewing any 3D model, map, rig, pose,
+  animation or game VFX: "make a monster", "model a character", "build a map", "the arm goes through the body",
+  "looks weird / stiff", "the hit feels weak", "the hair floats"; Thai: "ปั้น", "โมเดล 3D",
+  "ตัวละคร", "มอนสเตอร์", "แผนที่", "ฉาก", "ไอเทม", "ท่าทาง", "อนิเมชั่น", "เอฟเฟค", "ดูแปลกๆ", "จมเข้าไปในตัว", "ลอยๆ", "แข็งๆ", "ไม่มีแรง", "กระดูก", "ท่าตี", "คอมโบ".
   NOT for web UI (ui-craft), charts (dataviz) or 2D-only pictures.
 ---
 
@@ -28,6 +28,26 @@ This is half of the job. Read [references/plain-words.md](references/plain-words
   which one you would take. Not "what topology / how many polygons / what style".
 - **A technical word needs its meaning beside it** the first time, or leave it out. One new word a reply at most.
 - Answer in the user's language.
+
+## The law of building
+
+It holds for **everything**: a person, a monster, a sword, a hat, a crate, a town.
+
+1. **Bare base first, accepted alone.** No layer goes on a base that is not right; it would only hide the fault until later.
+2. **Then its one sign**, then what lies on it, then life. One layer at a time, each judged before the next.
+3. **Every piece grows out of, or rests on, what is under it.** Nothing floats, nothing is painted on.
+4. **Judge it in its place**: hair on the head, hat on the hair, sword in the running hand, loot on the dark ground, house in its street; through the game's camera, from behind too. Alone on the table proves nothing.
+5. **One accepted, then the family**: same method, own numbers, another black shape for each.
+6. **Base changed? Everything above it is tried on again.**
+7. **Refused twice: start from a real finished one** with a fitting licence, or from a new picture. Do not turn the same screw.
+
+| | Person | Monster | Item, prop | Place |
+|---|---|---|---|---|
+| bare base | bald bare body | body without horns, fur, plates | main mass | ground and ways, grey boxes for houses |
+| its sign | face | the part that hurts, eyes | the end that works | landmarks |
+| on top | hair, clothes | horns, fur, armour | fittings, trim | houses, trees, stones |
+| life | posture, moves | its own gait and blows | wear, how it is held or lies | light, people, small things |
+| **read** | [build.md](references/build.md) | [monsters.md](references/monsters.md) | [items.md](references/items.md) | [place.md](references/place.md) |
 
 ## The ladder
 
@@ -52,7 +72,7 @@ Rules of the ladder:
 - Something in disguise (a chest that bites) is judged at rung 3 by the shape it **reveals**, not by the one it hides in.
 - **Never skip up.** A weak big shape cannot be rescued by detail, and moving a badly built part only shows it from more sides. When
   something is wrong, go **down** to the rung where the cause is and fix it there. Do not push it away with an offset.
-- **Things without a skeleton** (prop, building, weapon) skip 6 and 7. A small fix enters at the rung of its cause and still passes the
+- **Things without a skeleton** (prop, building, weapon) skip 6 and 7. A place climbs by the order in place.md: its rung 3 is the bare ground, walked in the game. A small fix enters at the rung of its cause and still passes the
   gate after it.
 - **User look 1 is the cheapest correction there is.** Show rung 3 as a sheet, with one question, before spending on detail. If they
   told you to decide alone, pick, say what you picked, and go on. No picture and nobody to ask: write the numbers yourself, make two or three
@@ -83,6 +103,8 @@ After rungs 3, 4, 5, 6 and 7, and before the user sees anything:
 
 It opens the model in a Blender without a window, never saves it, and leaves an open Blender alone. If Blender is missing it says so:
 then report the model as **not checked**, never as fine.
+
+A whole place has one too, `scripts/scene.sh SCENE.json|WORLD.glb`: unreachable spots, things that float or block the way, where the hero is hidden, twins, empty screens. [references/place.md](references/place.md).
 
 Effects have a check of their own, `scripts/fx.sh`: it reads pictures the game takes of itself and finds effects that are too early, on the wrong side, all white,
 in the way, alike. How to feed it: [references/vfx.md](references/vfx.md). Run it after rung 8 on **all** effects, not on the one that was named.

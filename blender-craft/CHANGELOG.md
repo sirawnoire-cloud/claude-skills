@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.4.1
+- A neck that looks too long is often the clothes: cover neck and shoulders; how a shawl follows the arms
+
 ## 1.4.0
 - New: `references/effekseer.md`, `scripts/efk.sh`, `templates/effect.py` (great) and `templates/hit.py` (small): effects from a plain blow to a boss, and the order for reworking a whole game; written as plain values and turned into playable Effekseer files without opening the program
 - Capes that float, cloaks at rest, coat tails, packs over long hair, trim and woven signs; hands that let go, skating strides, wrong clip names; figures built side by side; films that failed and look like results

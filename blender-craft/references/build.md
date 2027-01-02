@@ -18,6 +18,7 @@ Monsters: [monsters.md](monsters.md). Weapons, hats, loot, props: [items.md](ite
   A shape that follows a round shoulder needs a row every 10-15 degrees, or it cuts straight through.
 - **Straps and buckles**: lay them on the surface below (cast a ray), do not guess the radius.
 - **Cloth**: the top row sits on the body, 9 or more rows down, sideways 3 or more. When the piece on top is removed, look again at what it hid.
+- **A neck that looks too long is often the clothes**: same body, same neck, and only the suits with nothing broad on the shoulders looked stretched; a cloth tube round a slim neck makes it longer. Cover it up to the chin **and** out over the shoulders (short shawl, kerchief); leave the body alone [seen].
 - **Trim needs contrast**: in the cloth's own hue it is invisible. A woven sign breaks on a split or pleated tail: put it on a hard part, or whole on one tail [seen].
 - **Fur, bark, scales, feathers**: rows of separate leaves on the body, larger to smaller, the face left calm.
 - **Monsters**: one main idea; uneven teeth; dark sockets with one glow colour; cracks where light leaks. Rarer = bigger and one more shape, not

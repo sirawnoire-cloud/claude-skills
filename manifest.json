@@ -2,13 +2,13 @@
   "schema": 1,
   "skills": {
     "blender-craft": {
-      "version": "1.4.0",
+      "version": "1.4.1",
       "files": [
         {
           "path": "CHANGELOG.md",
-          "sha256": "f84c91b582c4942b17e7f7866ad6ed26c48e4efa15a9ae5507a5cddad907310f",
+          "sha256": "94a962de9c818f40728026040f568c3c5dfb38dde0f6e71f80e2b56ec7cb1bf1",
           "auto": true,
-          "size": 4138
+          "size": 4254
         },
         {
           "path": "SKILL.md",
@@ -18,15 +18,15 @@
         },
         {
           "path": "VERSION",
-          "sha256": "78b591400c56b7b67b8cb3b2b8a8e65e9093897f02ce0878e6b5405c68620fa7",
+          "sha256": "7d072b48526b023950e4c48db01e8c273554a6401119f5691e7589ba9bc65d9d",
           "auto": true,
           "size": 6
         },
         {
           "path": "references/build.md",
-          "sha256": "0e2a422f839e6ebd26ace30516a9394862db855a9cb290ca3ad6b6f8c86e16f7",
+          "sha256": "64fdf542041772d0c866c8c45392d591db61f2ae81988990eb679f8ee4e62ce3",
           "auto": true,
-          "size": 11843
+          "size": 12150
         },
         {
           "path": "references/combat.md",
@@ -72,15 +72,15 @@
         },
         {
           "path": "references/plain-words.md",
-          "sha256": "13e09b663f88c10d94be8576fb5fd508237fe7a7f9fb7fd2f38444adbfec7c95",
+          "sha256": "87c44a7db693de0baa3088ca0e961035cdca34c3fa5f04f374afb8009a54576b",
           "auto": true,
-          "size": 12767
+          "size": 12984
         },
         {
           "path": "references/skeleton.md",
-          "sha256": "2b59cd261d46ba2fd587e82b50f6f080c3216569f89cd9dda24f229905fd1363",
+          "sha256": "479cc0a8e09dd827e23c992a6b522ce275921c69593efc290931cc634ff648c8",
           "auto": true,
-          "size": 9224
+          "size": 9427
         },
         {
           "path": "references/vfx.md",

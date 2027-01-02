@@ -74,6 +74,11 @@ Times: table in motion.md. A strong move costs a long ready **or** a long return
 - **Film the real game, picture by picture**, not only a room built for looking: leftovers of the cast before, smoke and helpers that read as something else showed only there [seen].
 - Include the same attack twice in a row, two different ones back to back, and the change from one stage of the fight to the next.
 - Marks on the ground, blasts and beams: vfx.md, "Warnings, wide areas and beams".
+- An attack that loops or changes shape by stages: film the **whole set** once, and lay about 12 pictures in a row, large. A fault in one stage of seven passed two looks at thumbnails [seen].
+- **Filming that does not lie**: let the creature appear once, remove it, then film, or its model may still be loading and the body is missing. At most three browsers filming at once on one computer: more made good timing look bad (gaps of 480 ms instead of 50).
+  Black pictures can be ones the renderer skipped. Cut clips by the recorded clock and the start of the next attack, or a sheet ends in a frozen picture [seen].
+- Sounds: a limit of length for each, held by a test; a bell's natural ring ran 2 s over [seen].
+- A monster with new moves may have been some test's example of an **old** rule. Point that test at another monster that still uses the rule; do not delete it [seen].
 - For the user: **one clip, every attack once, its name and how to escape it written on top.** Anyone can judge that without a technical word.
 
 ## Measured

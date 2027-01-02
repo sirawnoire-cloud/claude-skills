@@ -70,6 +70,7 @@ A fall about 1 s.
 - No real picture exists (a slime, a walking chest)? Take the nearest real thing for each part (a dog's bite, a sack that lands), write its card, and judge the black shape of each key pose.
 - A part that pulses (heart, glowing sack): up to about 1.4 times its size; above that it looks pasted on [seen].
 - It fights with what it has: horns push, tails sweep, a slime engulfs.
+- It **keeps facing** the way it breathes or flies until the breath or flight is over [seen].
 
 ## Holding things
 
@@ -100,4 +101,7 @@ A fall about 1 s.
 - **Arms that cross**: turn the chest first, then the elbow outward, then let the second hand go after the blow. Pulling the wrists apart comes last.
 - Short thick (chibi) arms: hold things further from the body than a real person would, or they sink.
 - **Another body, same clips**: lower shoulders make a downward blow bite deeper into the ground. Correct the angle of the blade, not the height of the hand, which the arm may not reach [seen].
+- **A hand that must reach something** (mouth, horn, a held thing): give the solver a point in space; do not guess the angles [seen].
+- **Mirrored arm**: once raised past the shoulder, the sideways turn changes its sign. Look at both arms, do not trust the mirrored number [seen].
+- **A small thing that carries the story** (bell, flute, lamp): about 1.7 times its real size, and out to the side of the head [seen].
 - Show the flat of a blade to the camera; edge-on it is a line.

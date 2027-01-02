@@ -61,6 +61,8 @@ for the number.
 | "อยากให้สวยๆ", "ไม่สวย", "ธรรมดา", "เหมือนกันหมด" | no picture of its own; all white; one layer | "Making it beautiful" in vfx.md: draw the name, three acts, strong colour with a dark twin behind |
 | "รก", "ลายตา" | many shapes equally big and bright | one big, the rest small, dark and short |
 | "ไม่เข้ากับท่า", "แปะๆ" | wrong plane or starts before the arm | follow the weapon's real path, start at contact |
+| "ไฟเหมือนคริสตัล / น้ำแข็ง", "แสงเหมือนแผ่นไม้", "เหมือน<ของอื่น>" (an effect) | straight or solid pieces, cut ends, edge-on | change the shape, not the glow: "It reads as something else" in vfx.md |
+| "หลบแล้วยังโดน", "ไม่รู้ต้องยืนตรงไหน" | mark and rule have different shapes, or danger and safe look alike | vfx.md, "Warnings, wide areas and beams" |
 | "ไม่รู้ใครตีใคร" | flash at the attacker | the shape goes with the attacker, the flash on the one hit |
 
 ## Places and things

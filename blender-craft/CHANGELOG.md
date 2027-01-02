@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.2
+- Effects that read as something else: a table of eight (fire as crystals, ghost fire as ice, rays as planks...) with the repair
+- Warnings in the shape of the rule, big effects cut off at the danger's edge, friendly places unlike dangerous ones; gathering effects that end with their caster
+- Hands that must reach a point, mirrored arms, small things that carry the story; filming a fight so that the film does not lie
+
 ## 1.3.1
 - Great fights: film the real game, marks on the ground from the rule's own formula, blasts shorter than the gap between casts, wide fog as a ground shader, beams that glide between strikes, a review clip anyone can judge
 - Items: taking the bag's picture from the model (grip axis, long shafts, outline width, sheets, what the colour used to tell); pictures that go stale when the model changes

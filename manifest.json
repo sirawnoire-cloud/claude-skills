@@ -2,13 +2,13 @@
   "schema": 1,
   "skills": {
     "blender-craft": {
-      "version": "1.3.1",
+      "version": "1.3.2",
       "files": [
         {
           "path": "CHANGELOG.md",
-          "sha256": "1b034460921d21eaa2512ae1e0fd782bcf2872b4c4d5226d6eaa3f813d52e312",
+          "sha256": "64be512d14b6dd71c7149b145259585fe8971a6d702bd79dbef4b0eea4834b67",
           "auto": true,
-          "size": 2841
+          "size": 3272
         },
         {
           "path": "SKILL.md",
@@ -18,7 +18,7 @@
         },
         {
           "path": "VERSION",
-          "sha256": "10e2e117b01523891ca271a615ae36e9d5e52348fd7d642f66727602c1b8dcbe",
+          "sha256": "33158972a53877b421cfe2598b8d93cab169963a4964b45ee889e85349979018",
           "auto": true,
           "size": 6
         },
@@ -30,9 +30,9 @@
         },
         {
           "path": "references/combat.md",
-          "sha256": "b826663fdc09513aa143918020b789776f977c394ce54c2628f92173002171fe",
+          "sha256": "60b91624c08c38706e058d0385576f7518453cf2134fa36c65f4ec285fa28996",
           "auto": true,
-          "size": 8635
+          "size": 9515
         },
         {
           "path": "references/items.md",
@@ -54,9 +54,9 @@
         },
         {
           "path": "references/motion.md",
-          "sha256": "30b17a388bf3353460d9d19aca3bf0e6ddb0ccbc00600109f6098ab1f5199881",
+          "sha256": "bd3cafcbb7ee36e9b59e95a5302d586d22411bc9078d3ef06bebf1bed25b1ff7",
           "auto": true,
-          "size": 9661
+          "size": 10171
         },
         {
           "path": "references/place.md",
@@ -66,9 +66,9 @@
         },
         {
           "path": "references/plain-words.md",
-          "sha256": "e5e960e1dd793cfcfebdfd4b853b80f05cf12a02e31f3b4ddba1fb6fc5d6869c",
+          "sha256": "2024294fb6d38e5b95621b3ea6d4aaaa5d5f627d13453d3853078ca3d878ed2e",
           "auto": true,
-          "size": 11426
+          "size": 11949
         },
         {
           "path": "references/skeleton.md",
@@ -78,9 +78,9 @@
         },
         {
           "path": "references/vfx.md",
-          "sha256": "8428e24ad8ab930e840fc48692dc1b7bfade2458151e707a4c986ad18c2506b0",
+          "sha256": "68d5ec0d7441fe2ef683acf52440619a989ef2fe208978f8dcd4643681197a1b",
           "auto": true,
-          "size": 8026
+          "size": 9734
         },
         {
           "path": "scripts/check.py",

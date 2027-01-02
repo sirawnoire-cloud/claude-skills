@@ -67,6 +67,25 @@ Work in the project's own effects room and with its own drawing code when it has
 - **A beam that sweeps** while the rule strikes in steps is drawn as one beam gliding between the strikes, standing exactly on each strike at its moment [seen].
 - **Helpers and ghosts seen small** need a face, eyes and legs. A head on a cone is a chess piece [seen].
 
+- **Draw it in the shape of the rule.** A round ring over a square danger zone is wrong at the corners; round a square *safe* place it makes people stand in the danger [seen].
+- **Cut big effects off at the edge of the danger**, or they cover the one safe gap [seen].
+- **No decorative rings while it winds up**: they read as an attack. What gathers must also stop when the caster dies, is interrupted or begins something else [seen].
+- **Danger and "stand in here" on screen together**: the friendly one has its own colour **and** its own filling, not only another outline [seen].
+
+## It reads as something else
+All [seen] in a stylised game with a high camera. Ask of each effect: what would a stranger call this?
+
+| Meant | Reads as | Because | Instead |
+|---|---|---|---|
+| fire | crystals | straight, faceted spikes | bent S-shaped licks, hot yellow foot, red tip, flicker |
+| ghost fire | ice | pale blue **solid** pieces, whatever their shape | flat flame bits and smoke, nothing solid |
+| wave | a slab; its white lip icicles | equal flat pieces, spikes for foam | each piece a hump with a long blue back; foam only as small blobs |
+| pillar of light | an icicle | eaten away by noise | three whole beams one inside another; it ends wide first, the heart last |
+| ray | a plank in the air | square cut end | runs out of the picture, or both ends are points |
+| feather, flat blade | a lemon, a lantern | edge-on, or leaning toward a high camera | flat side to the camera, leaning away |
+| water shield | ice blocks | built of stems | one bent sheet per plate, overlapping into a ring |
+| burning or flooded floor | a bright carpet that hides all | bright all over | mostly dark, thin bright veins |
+
 ## Keep in mind
 - Brightness order: effects, then figures, then things to use, then ground. Nothing that lasts may be bright.
 - Fix a meaning for each colour (friend, foe, heal, poison) and keep it.

@@ -46,6 +46,10 @@ The bones that make a figure move. [seen] = learned on a real project, [craft] =
 - **Long hair is two layers** [seen]. Root the loose one high and deep under the upper one. Rooted at the rim it crumples in a deep bow; high but too far out it swallows the tips above it.
 - **Two cloths that cross** [seen]: the pinned rows cannot move, so near the pin the other cloth gives way by the whole distance, not by a share.
 - **What cloth bumps against is the body with its clothes on** [seen]. A cape tested against bare skin sinks into the coat. Long hair lies on a cape but under a backpack: what it bumps against may depend on what is worn.
+- **Cloth under long hair flies less** than free cloth, it is in the lee; otherwise it comes out through the hair on a run. Drawing the near side of the hair a little nearer to the camera helps too, but move its ink line less than the hair, or dark holes show [seen].
+- **Short skirt**: loose petals, each layer at its own distance from the body. A pleated layer below comes through them: build it only where it is seen [seen].
+- **A long weapon in both hands goes through skirts and coat tails however they are cut** [seen]. Let the cloth give way: points close beside the shaft and farther out than it move in toward the body.
+  Find the shaft from the mesh itself (the thin end farthest from the centre of mass, then the way the near half runs), not from its box: weapons often lie askew in the hand's space.
 - **Mask and scarf are one cloth** from body to head, weights blended between, or a gap opens when the head turns [seen].
 - **Cloth with random wind: judge over many runs** (about 80), never one. Test on a model that really contains the run clip: without it everything passes [seen].
 

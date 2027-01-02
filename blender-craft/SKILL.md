@@ -117,6 +117,7 @@ in the way, alike. How to feed it: [references/vfx.md](references/vfx.md). Run i
 
 **When the user sees something the check passed**, the check has a hole. Say so, measure that thing from now on (a project test
 if it is special to the project), then fix the model.
+**A new test must be seen failing**: switch the repair off and run it. One that still passes tests nothing.
 
 ## Showing it
 
@@ -125,6 +126,7 @@ if it is special to the project), then fix the model.
 - One sheet, old over new (`--prev`), parts numbered so they can say "ข้อ 3". Then: what is done, what is still weak in your own
   eyes, one question if there is one.
 - Never say "done" for a part that looks the same as before.
+- Hair, clothes or posture changed: add a **turning clip**, standing and running side by side. It showed faults that eight still pictures had not.
 
 ## When it comes back
 

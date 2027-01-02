@@ -12,6 +12,8 @@ for the number.
 | "หัวกลมดิ๊ก", "เหมือนเด็กหัดทำ" | plain ball, features too high | front and side at eye level | rings with cheeks and chin, flatter front, eyes lower |
 | "ผมเหมือนกะลา / ก้อนลอยๆ" | hair is one shell or loose lumps | back and top | one low dome from one crown point, its rim split into closed, uneven points: "Hair" in build.md |
 | "หัวสูง", "ผมลอย", "ผมเหมือนฝาครอบ" | hair stands on a bigger egg than the skull; hairline too high | "hair" (edge off the skin); each style front, side, back, without band or hat | grow it from the skin, thin at the edge, hairline and fringe lower, wider not higher: "Hair" in build.md. Look at **all** styles |
+| "หัวทะลุผม" / "ผมไม่พอดีหัว" | hair of another skull, scaled as a whole | gap to the skin by direction, every style | seat it lock by lock: "Hair" in build.md |
+| "ชุดผู้หญิงเหมือนชุดผู้ชาย" | the same outfit made smaller | black shapes of both side by side | another cut, same colours and sign: "A second body" in build.md |
 | "ปลายผมปลิว แต่ตรงกลางนิ่ง" | movement starts too low in the hair | a clip of the run, from behind | the whole mass leans, most at the tips: "Loose parts" in skeleton.md |
 | "หน้าแปลกๆ" (jaw) | flat underside or wide jaw | the head's outline from three quarters | "Chin" in build.md |
 | "ผอม / อกใหญ่ / เอวหาย" | widths do not follow the picture | `--measure` against the model | set the width at that height |

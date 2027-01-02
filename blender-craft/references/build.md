@@ -34,6 +34,11 @@ The usual fault is a **lid**: hair built on its own, bigger egg. The head looks 
 - **Judge the whole outline before single locks** [seen]: crown low, back sloping down, nape filled to the neck. A nape cut away under a wide back makes an egg that leans. Look from behind at an angle too (about 140, 220, 250 degrees), first without headwear.
   Aslant from behind **at the height of the game's camera** shows a tall tube when front and side still look fine.
 - **A piece of its own, fitted over a finished bald head** [seen]. Order of the whole figure: bare bald body, face, hair, outfit, posture, each right alone before joining. Faults of skull and jaw hide under hair.
+- **Hair from another skull: seat it, do not scale it** [seen]. "Hair floats" and "the head comes through" are one fault: hair scaled as a whole onto a skull of another shape.
+  Measure the gap to the **skin** by direction, from a short upright axis in the middle of the head (not one centre point), and move each part along that direction until its innermost layer lies on the skin.
+  A short lock moves as **one piece**, or it bends like rubber. Keep it as a test for every style: behind the temples the middle gap is small in every cell.
+- **The scalp painted under the hair** reaches down to the nape and lies just outside the skin. No ink line where a lock lies on the skin, only where it leaves it [seen].
+- **What hair covers is not built** (the back of a headband): where two locks part it shows as a loose coloured patch. It was there in 8 of 10 styles and unseen from the front [seen]. A band that can be worn without that hair keeps its back.
 - **Judge it on the head, not as a wig**: does it touch all round, is the fit even left and right (the style may be uneven, the fit may not), does bare scalp show from above, where the player looks [seen]?
 - Shaved sides on a small cute head read as missing hair [seen once, by eye].
 - **Build one low dome whose rim splits into closed points** [seen]. Separate leaves laid over a cap read as a lid.
@@ -53,6 +58,7 @@ The usual fault is a **lid**: hair built on its own, bigger egg. The head looks 
 ## A second body (a woman beside a man) with one wardrobe [seen]
 1. **A second bare body, never the first one squeezed.** The dressed man made narrower was refused at once: "still looks like a man". Model her bald and bare from a table of widths by height, on the same joints, and get **that** accepted alone. Then head, hair, clothes, stance.
 2. **Clothes are made once.** With both bare bodies measured, move each garment point by the ratio of the two bodies at that height (radius and centre of the limb or trunk it belongs to); take bone weights from the point before the move. Only details are then left for the hand. Hands' grips and weapons stay as they are.
+   **This makes clothes that fit, not clothes that suit.** A man's outfit made smaller still looks like a man's. The outfit that stands for a class gets a second design: same colours and same sign, another cut. What worked: a narrow waist, one shape that swings, one large thing on the back [seen].
 3. Careful differences are invisible. What read on one small, big-headed hero, as a share of the man's: waist 0.77, shoulders 0.80, arms 0.75, legs 0.80; eyes 1.2 times as large with lashes, thin level brows. A start to tune at game size, not a rule.
 4. Woven signs and patterns of a fixed size spill off the narrower body: scale them by the cloth's own width.
 5. The project's own limits (arm from trunk, hand from hip) were written for the thicker body: scale them by limb thickness, or the slim one fails falsely. This is measuring right, not loosening a check.

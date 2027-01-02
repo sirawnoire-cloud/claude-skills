@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.3
+- Hair seated on another skull lock by lock instead of scaled; the painted scalp; nothing built where hair covers it
+- A woman's outfit is a second design, not the man's made smaller; short skirts; cloth under long hair; cloth that gives way to a long weapon
+- A turning clip when hair, clothes or posture change; a new test must be seen failing
+
 ## 1.3.2
 - Effects that read as something else: a table of eight (fire as crystals, ghost fire as ice, rays as planks...) with the repair
 - Warnings in the shape of the rule, big effects cut off at the danger's edge, friendly places unlike dangerous ones; gathering effects that end with their caster

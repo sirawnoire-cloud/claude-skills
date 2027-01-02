@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1
+- Great fights: film the real game, marks on the ground from the rule's own formula, blasts shorter than the gap between casts, wide fog as a ground shader, beams that glide between strikes, a review clip anyone can judge
+- Items: taking the bag's picture from the model (grip axis, long shafts, outline width, sheets, what the colour used to tell); pictures that go stale when the model changes
+
 ## 1.3.0
 - "The law of building" in SKILL.md: one order for people, monsters, items and places
 - New: `references/monsters.md`, `references/items.md`, `references/place.md`, and words for places and things in plain-words.md

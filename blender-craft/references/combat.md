@@ -70,6 +70,12 @@ Times: table in motion.md. A strong move costs a long ready **or** a long return
 - After a big attack an honest opening: bent, stuck weapon, panting.
 - In a crowd, no two begin in the same picture.
 
+### A great fight, before it is called done
+- **Film the real game, picture by picture**, not only a room built for looking: leftovers of the cast before, smoke and helpers that read as something else showed only there [seen].
+- Include the same attack twice in a row, two different ones back to back, and the change from one stage of the fight to the next.
+- Marks on the ground, blasts and beams: vfx.md, "Warnings, wide areas and beams".
+- For the user: **one clip, every attack once, its name and how to escape it written on top.** Anyone can judge that without a technical word.
+
 ## Measured
 Write a list beside the model, from the game's own numbers (a script that reads the game's data is best, then it cannot go stale). Times in ms **of the clip as it is in the file**; if the game stretches clips, convert.
 

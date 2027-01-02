@@ -35,6 +35,16 @@ Ask first **which of these exist in this game**; do not build for places it does
 - **Rare is a change of shape**: common = plain; better = one more part; best = an outline nobody else has. Colour, glow and a label come on top: some players cannot tell the colours apart, so never colour alone.
 - A set belongs together by one repeated sign (a star, a wave edge) at the same place, not by one colour.
 - The same thing in the hand, on the ground and in the bag is **one** design: picture the bag's icon from the model itself, turned to its clearest side (often 45 degrees), a little thicker.
+- **A picture goes stale when its model changes.** Keep a list of what was photographed from which model (icons, portraits, shop pictures) and take them again in the same piece of work [seen].
+
+## The bag's picture, taken from the model
+1. **The game's own shader and outline**, and the very model the figure holds. Width of the outline is set against the picture's frame, not the world, or small things get thick lines and big ones none [seen].
+2. **Long things**: first lay the grip's axis straight, then turn to 45 degrees. Read that axis from the skeleton (the hand is turned in the rest pose); guessed, every weapon came out crooked [seen].
+3. **Spears and staves vanish at 48 pixels.** Shorten only the plain stretch of shaft below the widest place, and thicken up to about 1.9 times. Shrinking or squeezing the whole thing ruins its head [seen].
+4. **One sheet of the whole family at true size**: look-alikes show at once. Each step of rank another outline [seen].
+5. **Let a script do all of it**: families built from a few numbers, pictures taken in one run. When doing all again costs seconds, faults get repaired instead of excused [seen].
+6. Packed into one sheet: two empty pixels round each picture; shrink with premultiplied colour, or a pale seam appears [seen].
+7. **Replacing a one-colour icon?** What its colour told (rank, kind) must move: to the frame, a glow behind **and** a small shape mark [seen].
 
 ## On the ground
 - Lying as it would fall: a sword flat, a helmet on its rim, a potion standing. Lowest point on the floor or a hair in it. A dark patch below.

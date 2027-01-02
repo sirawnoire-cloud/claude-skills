@@ -2,13 +2,13 @@
   "schema": 1,
   "skills": {
     "blender-craft": {
-      "version": "1.3.0",
+      "version": "1.3.1",
       "files": [
         {
           "path": "CHANGELOG.md",
-          "sha256": "fb688ad42108d9619a5c76dd9a15016fb900140eb152af9f6075eb525f6bf5ec",
+          "sha256": "1b034460921d21eaa2512ae1e0fd782bcf2872b4c4d5226d6eaa3f813d52e312",
           "auto": true,
-          "size": 2435
+          "size": 2841
         },
         {
           "path": "SKILL.md",
@@ -18,7 +18,7 @@
         },
         {
           "path": "VERSION",
-          "sha256": "64d23f858ef51b0f996e4966d4e27c0371b437e2d2787890b1f7ad22d4ec5663",
+          "sha256": "10e2e117b01523891ca271a615ae36e9d5e52348fd7d642f66727602c1b8dcbe",
           "auto": true,
           "size": 6
         },
@@ -30,15 +30,15 @@
         },
         {
           "path": "references/combat.md",
-          "sha256": "cf7fa6d190b86130d22730a52a76da4018477c8c0a66735cf50a3612d5693cb2",
+          "sha256": "b826663fdc09513aa143918020b789776f977c394ce54c2628f92173002171fe",
           "auto": true,
-          "size": 8050
+          "size": 8635
         },
         {
           "path": "references/items.md",
-          "sha256": "4eaed29098bb6efeeb1ebada16472d00500a705a0e030daf4f31dd88f7fbcfd4",
+          "sha256": "26648c950ad1c6672696f187877336d37b069afdec157271a8dbbe5a23b8e5e2",
           "auto": true,
-          "size": 4350
+          "size": 5773
         },
         {
           "path": "references/ladder.md",
@@ -78,9 +78,9 @@
         },
         {
           "path": "references/vfx.md",
-          "sha256": "7226e730b31b5a1b38059a7e2812df7184c70297599f583447b44b1ad9097dd9",
+          "sha256": "8428e24ad8ab930e840fc48692dc1b7bfade2458151e707a4c986ad18c2506b0",
           "auto": true,
-          "size": 6856
+          "size": 8026
         },
         {
           "path": "scripts/check.py",

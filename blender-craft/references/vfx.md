@@ -44,6 +44,7 @@ meant (ice stays because it holds him). **It cannot see ugly**: open every `fx-*
 
 - **Does the room show what the game shows?** If it steps time faster than it draws, changes to particles between two pictures can be lost and effects look weaker than they are [seen]. Draw after every step, or let the
   changes add up until the next picture; compare one effect with the real game before judging any.
+- A page for looking that lives in the game's own development server can make open pages reload when its files change. Do not run it beside browser tests: they fail without a fault [seen].
 
 Work in the project's own effects room and with its own drawing code when it has them; no new library for a look.
 
@@ -58,6 +59,13 @@ Work in the project's own effects room and with its own drawing code when it has
 8. **Camera**: a small knock in the direction of the blow, for strong hits only.
 9. **Warning on the ground** for attacks the player must leave: the real reach, no more, no less.
 10. **Quiet by rank**: the plain attack is the quietest thing on screen, so the great skill can be great.
+
+## Warnings, wide areas and beams
+- **The mark on the ground and the rule are one formula.** Draw it from the same function or data that deals the damage, and let a test compare the two cell by cell. Marks drawn by hand drift away from the rule [seen].
+- **Nothing outlives the next warning.** A blast still burning when the next mark appears hides it: its length is at most the gap between two casts, taken from the game's data. Same for the mark itself: a new cast takes the old one away. Test two casts in a row [seen].
+- **Fog, poison, fire over a wide ground**: one layered, moving ground shader, not many solid puffs. Puffs in two tones need tones close together, or they look like camouflage cloth [seen].
+- **A beam that sweeps** while the rule strikes in steps is drawn as one beam gliding between the strikes, standing exactly on each strike at its moment [seen].
+- **Helpers and ghosts seen small** need a face, eyes and legs. A head on a cone is a chess piece [seen].
 
 ## Keep in mind
 - Brightness order: effects, then figures, then things to use, then ground. Nothing that lasts may be bright.

@@ -46,7 +46,7 @@ meant (ice stays because it holds him). **It cannot see ugly**: open every `fx-*
   changes add up until the next picture; compare one effect with the real game before judging any.
 - A page for looking that lives in the game's own development server can make open pages reload when its files change. Do not run it beside browser tests: they fail without a fault [seen].
 
-Work in the project's own effects room and with its own drawing code when it has them; no new library for a look.
+Work in the project's own effects room and with its own drawing code when it has them. Or, once the user agrees, with [effekseer.md](effekseer.md): for great moves only or for every effect of the game.
 
 ## Basic to master
 1. **Stop at the hit**: both bodies freeze 35-60 ms for a plain hit, about 100 strong, 140 critical; the one hit trembles and is pushed when it ends.
@@ -99,3 +99,4 @@ All [seen] in a stylised game with a high camera. Ask of each effect: what would
 ## Where to make it
 Movement and hard bits (shards, rings, ghosts of a mesh) can come from Blender as a model with a clip. Glow, trails, sparks and smoke belong in the **game engine**:
 Blender's particles and shaders do not travel through glTF. For a prototype in Blender, render a sheet of pictures, and say that it is a sheet.
+**Grand, without drawing every shape in the game's code**: [effekseer.md](effekseer.md). It beat both the game's own drawing and a mixture of the two on a great skill, by the user's eye [seen].

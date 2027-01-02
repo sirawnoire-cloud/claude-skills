@@ -2,37 +2,43 @@
   "schema": 1,
   "skills": {
     "blender-craft": {
-      "version": "1.3.3",
+      "version": "1.4.0",
       "files": [
         {
           "path": "CHANGELOG.md",
-          "sha256": "33d0e8baee5de96c9ed3b028ae11c182c609147ee1808780c12c027bc5111b6f",
+          "sha256": "f84c91b582c4942b17e7f7866ad6ed26c48e4efa15a9ae5507a5cddad907310f",
           "auto": true,
-          "size": 3628
+          "size": 4138
         },
         {
           "path": "SKILL.md",
-          "sha256": "8f167f718b98229d094edeab04b9931efd2370d324e68c7cc4769f281069ec13",
+          "sha256": "eec522fea1b2b9a9536fa054c2c80ee94808df20b4d088ee01d5a034db1095ea",
           "auto": true,
-          "size": 13442
+          "size": 13539
         },
         {
           "path": "VERSION",
-          "sha256": "a74a0cf84ef0b15e01e64746c3465813312b763796f4f6362b092f092dccb8b5",
+          "sha256": "78b591400c56b7b67b8cb3b2b8a8e65e9093897f02ce0878e6b5405c68620fa7",
           "auto": true,
           "size": 6
         },
         {
           "path": "references/build.md",
-          "sha256": "d60f3a2812e6f1115717ee778f0d05d304977fbe792ab51c6f9ef5097abb3243",
+          "sha256": "0e2a422f839e6ebd26ace30516a9394862db855a9cb290ca3ad6b6f8c86e16f7",
           "auto": true,
-          "size": 11270
+          "size": 11843
         },
         {
           "path": "references/combat.md",
-          "sha256": "60b91624c08c38706e058d0385576f7518453cf2134fa36c65f4ec285fa28996",
+          "sha256": "5e9187744969148723ce3b9f77779de50788e7272509413813dd53773c684dec",
           "auto": true,
-          "size": 9515
+          "size": 9704
+        },
+        {
+          "path": "references/effekseer.md",
+          "sha256": "3e816b5ab180638b12b82209553dbd3fa63e5b931e8db5786353fe098638278f",
+          "auto": true,
+          "size": 7839
         },
         {
           "path": "references/items.md",
@@ -54,9 +60,9 @@
         },
         {
           "path": "references/motion.md",
-          "sha256": "bd3cafcbb7ee36e9b59e95a5302d586d22411bc9078d3ef06bebf1bed25b1ff7",
+          "sha256": "21ff98fdcd1ad30e27cf5757806f608d39cdeb50bdc4bb5fc7384e7b29af47b4",
           "auto": true,
-          "size": 10171
+          "size": 10576
         },
         {
           "path": "references/place.md",
@@ -66,21 +72,21 @@
         },
         {
           "path": "references/plain-words.md",
-          "sha256": "ecacccf805958743ef4c2d74c2bfc075aff470f90499335be2e883bc87c9d22a",
+          "sha256": "13e09b663f88c10d94be8576fb5fd508237fe7a7f9fb7fd2f38444adbfec7c95",
           "auto": true,
-          "size": 12369
+          "size": 12767
         },
         {
           "path": "references/skeleton.md",
-          "sha256": "78ecb63d0f20e306d0dad6d1a8dd883a5e374de05f5f351fa2959627f4d8d24c",
+          "sha256": "2b59cd261d46ba2fd587e82b50f6f080c3216569f89cd9dda24f229905fd1363",
           "auto": true,
-          "size": 8373
+          "size": 9224
         },
         {
           "path": "references/vfx.md",
-          "sha256": "68d5ec0d7441fe2ef683acf52440619a989ef2fe208978f8dcd4643681197a1b",
+          "sha256": "3f8cdb8281fb90d20025b0e1affb285d11c0de66bb8bf7c25910f43eb7cac48d",
           "auto": true,
-          "size": 9734
+          "size": 10016
         },
         {
           "path": "scripts/check.py",
@@ -93,6 +99,18 @@
           "sha256": "49240d02ac33ab544cb981f96e7d789d9b6966ce3f8349c5dadc980d2a82a7c2",
           "auto": false,
           "size": 1059
+        },
+        {
+          "path": "scripts/efk.py",
+          "sha256": "dfdc7c24c3c21ec1a296e8169f97f9d7e304cb3df9daab448d43cdaa39fe73f0",
+          "auto": false,
+          "size": 6794
+        },
+        {
+          "path": "scripts/efk.sh",
+          "sha256": "a3b777e2eb97e8c179636db45e6a02e9c5042fcda4438d4aa33051312c633a2b",
+          "auto": false,
+          "size": 2182
         },
         {
           "path": "scripts/fx.py",
@@ -125,10 +143,22 @@
           "size": 829
         },
         {
+          "path": "templates/effect.py",
+          "sha256": "f1e53df897c0d04c5f87e9b11499b58d7945bfdd84bcd47f247be8ede099e9e4",
+          "auto": false,
+          "size": 5018
+        },
+        {
           "path": "templates/faults.md",
           "sha256": "b57fac954c5d309596ad26119b9304c0bad963022d7852c2d39cb7a5260f385e",
           "auto": true,
           "size": 255
+        },
+        {
+          "path": "templates/hit.py",
+          "sha256": "706935ff94bcd1cb507711f07c17cc022e8d71b38b65676d9b0e0337af0dacba",
+          "auto": false,
+          "size": 2226
         }
       ]
     },

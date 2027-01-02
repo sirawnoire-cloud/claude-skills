@@ -82,7 +82,7 @@ Rules of the ladder:
 
 Fill `templates/brief.md` at rung 1 and keep it beside the model's build script. How to build the shapes, and Blender's traps:
 [references/build.md](references/build.md). Skeleton: [references/skeleton.md](references/skeleton.md).
-Movement: [references/motion.md](references/motion.md). Attacks, chains, skills, dodges: [references/combat.md](references/combat.md) as well. Effects: [references/vfx.md](references/vfx.md).
+Movement: [references/motion.md](references/motion.md). Attacks, chains, skills, dodges: [references/combat.md](references/combat.md) as well. Effects: [references/vfx.md](references/vfx.md); grand ones, or all of a game's effects anew: [references/effekseer.md](references/effekseer.md).
 
 ## The gate: measure, then look
 

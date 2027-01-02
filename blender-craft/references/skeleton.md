@@ -50,6 +50,10 @@ The bones that make a figure move. [seen] = learned on a real project, [craft] =
 - **Short skirt**: loose petals, each layer at its own distance from the body. A pleated layer below comes through them: build it only where it is seen [seen].
 - **A long weapon in both hands goes through skirts and coat tails however they are cut** [seen]. Let the cloth give way: points close beside the shaft and farther out than it move in toward the body.
   Find the shaft from the mesh itself (the thin end farthest from the centre of mass, then the way the near half runs), not from its box: weapons often lie askew in the hand's space.
+- **A cape "floats" when its top edge is free** [seen]. Start it under something solid (collar, shoulder piece); its first rows lie on the back before it may fly. Test the distance of rows 1 and 5 to the nearest solid point, standing and running.
+- At rest a cloak falls straight from the hips and scarf ends hang along the back, not at 45 degrees. A short mantle is better as skin that follows the back than as computed cloth [seen].
+- Long coat tails need something to bump against at the **feet**, or the heel comes through on a run. Rows of a tail evenly spaced, or it folds where they crowd [seen].
+- **Pack or quiver over long hair**: a part of its own, moved off the back. Always, if the hair covers the whole back; otherwise only as far as the body leans, or it hangs in the air. Letting the hair fly free over it was worse [seen, 20 styles].
 - **Mask and scarf are one cloth** from body to head, weights blended between, or a gap opens when the head turns [seen].
 - **Cloth with random wind: judge over many runs** (about 80), never one. Test on a model that really contains the run clip: without it everything passes [seen].
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.0
+- New: `references/effekseer.md`, `scripts/efk.sh`, `templates/effect.py` (great) and `templates/hit.py` (small): effects from a plain blow to a boss, and the order for reworking a whole game; written as plain values and turned into playable Effekseer files without opening the program
+- Capes that float, cloaks at rest, coat tails, packs over long hair, trim and woven signs; hands that let go, skating strides, wrong clip names; figures built side by side; films that failed and look like results
+
 ## 1.3.3
 - Hair seated on another skull lock by lock instead of scaled; the painted scalp; nothing built where hair covers it
 - A woman's outfit is a second design, not the man's made smaller; short skirts; cloth under long hair; cloth that gives way to a long weapon

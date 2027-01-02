@@ -18,6 +18,7 @@ Monsters: [monsters.md](monsters.md). Weapons, hats, loot, props: [items.md](ite
   A shape that follows a round shoulder needs a row every 10-15 degrees, or it cuts straight through.
 - **Straps and buckles**: lay them on the surface below (cast a ray), do not guess the radius.
 - **Cloth**: the top row sits on the body, 9 or more rows down, sideways 3 or more. When the piece on top is removed, look again at what it hid.
+- **Trim needs contrast**: in the cloth's own hue it is invisible. A woven sign breaks on a split or pleated tail: put it on a hard part, or whole on one tail [seen].
 - **Fur, bark, scales, feathers**: rows of separate leaves on the body, larger to smaller, the face left calm.
 - **Monsters**: one main idea; uneven teeth; dark sockets with one glow colour; cracks where light leaks. Rarer = bigger and one more shape, not
   another colour.
@@ -62,7 +63,7 @@ The usual fault is a **lid**: hair built on its own, bigger egg. The head looks 
 3. Careful differences are invisible. What read on one small, big-headed hero, as a share of the man's: waist 0.77, shoulders 0.80, arms 0.75, legs 0.80; eyes 1.2 times as large with lashes, thin level brows. A start to tune at game size, not a rule.
 4. Woven signs and patterns of a fixed size spill off the narrower body: scale them by the cloth's own width.
 5. The project's own limits (arm from trunk, hand from hip) were written for the thicker body: scale them by limb thickness, or the slim one fails falsely. This is measuring right, not loosening a check.
-6. Look at **every outfit with the longest hair, from behind, at rest and running**: that is where things come through.
+6. Look at **every outfit with every hairstyle (the longest first), from behind, at rest and running**: that is where things come through.
 
 **Changed proportions change the whole cast** [seen]. A rounder head or longer legs moves everything that hangs on them. List it **before** starting: step length for every weapon (or feet slide), poles and hammers that rest on the ground, grips, hats, face pictures, hair through hats, the other people of the world. Measure each again after.
 
@@ -75,6 +76,8 @@ The usual fault is a **lid**: hair built on its own, bigger egg. The head looks 
   `export_extras`. Points without a bone are parked silently on a `neutral_bone`: they stay behind when the figure moves.
 - What the check reads best: one plain material a colour. With one palette picture it still sees shape and movement, but cannot tell painted clothes from real ones.
 - "Baking animation because there are keyframes with different interpolation" repeated a hundred times is harmless noise of the export; filter it, so real errors stay visible.
+- **One figure for each kind of weapon, built side by side, clips merged afterwards**: about a third of the time [seen]. Merge the extras too; find animated nodes by **name**, a changed part shifts the numbers; check that their rest poses agree.
+  Sharing equal number rows between clips saves much, but only as the very last step: a later tool that edits one clip would change another.
 - glTF export of several clips: each action must be bound to this rig (action **slot**), or it is left out without a word. Count the clips in the exported file.
 - Bones that point straight along an axis flip their roll: turn them about world axes.
 - `bpy.ops` depends on what is selected and active; in scripts prefer `bpy.data` and `bmesh`.

@@ -100,7 +100,10 @@ A fall about 1 s.
 - The hand closes round the grip and the wrist stays believable (under about 75 degrees).
 - **Arms that cross**: turn the chest first, then the elbow outward, then let the second hand go after the blow. Pulling the wrists apart comes last.
 - Short thick (chibi) arms: hold things further from the body than a real person would, or they sink.
+- **A longer stride (x1.25) makes the feet skate** unless the clip's ground speed changes with it: measure the slide [seen].
+- **Arms held straight out in a sheet = a wrong clip name**, not a broken skeleton: some engines show the rest pose without a word [seen].
 - **Another body, same clips**: lower shoulders make a downward blow bite deeper into the ground. Correct the angle of the blade, not the height of the hand, which the arm may not reach [seen].
+- **A hand that cannot reach the shaft without going through the chest lets go**: resting on the raised knee it even looked stronger [seen].
 - **A hand that must reach something** (mouth, horn, a held thing): give the solver a point in space; do not guess the angles [seen].
 - **Mirrored arm**: once raised past the shoulder, the sideways turn changes its sign. Look at both arms, do not trust the mirrored number [seen].
 - **A small thing that carries the story** (bell, flute, lamp): about 1.7 times its real size, and out to the side of the head [seen].

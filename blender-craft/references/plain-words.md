@@ -61,6 +61,8 @@ for the number.
 | "กดแล้วไม่ออก", "ติดท่า" | no place where the move may be cut | combat.md, "Cutting in" |
 | "หน่วง", "ช้า" | the player's own wind-up is too long | shorten before the hit, not after |
 | "อยากให้สวยๆ", "ไม่สวย", "ธรรมดา", "เหมือนกันหมด" | no picture of its own; all white; one layer | "Making it beautiful" in vfx.md: draw the name, three acts, strong colour with a dark twin behind |
+| "อยากให้อลังๆ", "ยิ่งใหญ่กว่านี้" (a great move) | too few layers, no gathering before it, nothing falls or rises | three acts, and make it whole with effekseer.md; plain blows stay quiet |
+| "ทำเอฟเฟกต์ใหม่ทั้งเกม" | - | effekseer.md, "Reworking a whole game": list, one class first, then batches |
 | "รก", "ลายตา" | many shapes equally big and bright | one big, the rest small, dark and short |
 | "ไม่เข้ากับท่า", "แปะๆ" | wrong plane or starts before the arm | follow the weapon's real path, start at contact |
 | "ไฟเหมือนคริสตัล / น้ำแข็ง", "แสงเหมือนแผ่นไม้", "เหมือน<ของอื่น>" (an effect) | straight or solid pieces, cut ends, edge-on | change the shape, not the glow: "It reads as something else" in vfx.md |
